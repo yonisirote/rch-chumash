@@ -1,5 +1,6 @@
-let chapters = [];
-let currentIdx = 0;
+let parshiot = [];
+let currentParshaIdx = 0;
+let currentChapterIdx = 0;
 let chapterData = null;
 
 const drawer = document.getElementById('sourceDrawer');
@@ -55,26 +56,44 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeDrawer();
 });
 
-function renderChapterNav() {
-  const nav = document.getElementById('chapterNav');
-  nav.innerHTML = '';
-  chapters.forEach((ch, idx) => {
+function renderNav() {
+  const parshaNav = document.getElementById('parshaNav');
+  parshaNav.innerHTML = '';
+  parshiot.forEach((p, idx) => {
     const btn = document.createElement('button');
-    btn.className = `chapter-btn${idx === currentIdx ? ' active' : ''}`;
-    btn.textContent = ch.label;
-    btn.addEventListener('click', () => loadChapter(idx));
-    nav.appendChild(btn);
+    btn.className = `parsha-btn${idx === currentParshaIdx ? ' active' : ''}`;
+    btn.textContent = p.name;
+    btn.addEventListener('click', () => loadChapter(idx, 0));
+    parshaNav.appendChild(btn);
   });
 
+  const chapters = parshiot[currentParshaIdx].chapters;
+  const chapterNav = document.getElementById('chapterNav');
+  chapterNav.innerHTML = '';
+  chapters.forEach((ch, idx) => {
+    const btn = document.createElement('button');
+    btn.className = `chapter-btn${idx === currentChapterIdx ? ' active' : ''}`;
+    btn.textContent = ch.label;
+    btn.addEventListener('click', () => loadChapter(currentParshaIdx, idx));
+    chapterNav.appendChild(btn);
+  });
+
+  // Flat prev/next across parshiot
+  const flat = [];
+  parshiot.forEach((p, pi) => {
+    p.chapters.forEach((c, ci) => flat.push({ pi, ci, label: `${p.name} · ${c.label}`, short: c.label }));
+  });
+  const flatIdx = flat.findIndex((f) => f.pi === currentParshaIdx && f.ci === currentChapterIdx);
+  const prev = flatIdx > 0 ? flat[flatIdx - 1] : null;
+  const next = flatIdx < flat.length - 1 ? flat[flatIdx + 1] : null;
+
   const pager = document.getElementById('pager');
-  const prev = currentIdx > 0 ? chapters[currentIdx - 1] : null;
-  const next = currentIdx < chapters.length - 1 ? chapters[currentIdx + 1] : null;
   pager.innerHTML = `
-    <div>${prev ? `<button class="pager-btn" id="prevChBtn">→ ${esc(prev.label)}</button>` : ''}</div>
-    <div>${next ? `<button class="pager-btn" id="nextChBtn">${esc(next.label)} ←</button>` : ''}</div>
+    <div>${prev ? `<button class="pager-btn" id="prevChBtn">→ ${esc(prev.pi === currentParshaIdx ? prev.short : prev.label)}</button>` : ''}</div>
+    <div>${next ? `<button class="pager-btn" id="nextChBtn">${esc(next.pi === currentParshaIdx ? next.short : next.label)} ←</button>` : ''}</div>
   `;
-  if (prev) document.getElementById('prevChBtn').addEventListener('click', () => loadChapter(currentIdx - 1));
-  if (next) document.getElementById('nextChBtn').addEventListener('click', () => loadChapter(currentIdx + 1));
+  if (prev) document.getElementById('prevChBtn').addEventListener('click', () => loadChapter(prev.pi, prev.ci));
+  if (next) document.getElementById('nextChBtn').addEventListener('click', () => loadChapter(next.pi, next.ci));
 }
 
 function renderPeshat(data) {
@@ -105,7 +124,6 @@ function renderPeshat(data) {
         const essayLink = essay
           ? `<button class="essay-ref-link" data-source="${esc(essay.sourceId)}">הרחבה ${esc(essay.num)}</button>`
           : '';
-
         const citeEl = c.sourceId
           ? `<button class="cite-link" data-source="${esc(c.sourceId)}">${esc(citeLabel)}</button>`
           : `<span class="cite-plain">${esc(c.citation)}</span>`;
@@ -159,6 +177,11 @@ function renderNimukeiRashi(data) {
   const container = document.getElementById('nimukeiContainer');
   container.innerHTML = '';
 
+  if (!data.nimukeiRashi || data.nimukeiRashi.length === 0) {
+    container.innerHTML = '<p style="color:var(--muted)">אין הערות בנימוקי רש״י על פרק זה.</p>';
+    return;
+  }
+
   for (const v of data.nimukeiRashi) {
     const article = document.createElement('article');
     article.className = 'verse';
@@ -182,29 +205,43 @@ function renderNimukeiRashi(data) {
   }
 }
 
-async function loadChapter(idx, updateHash = true) {
-  currentIdx = idx;
-  const ch = chapters[idx];
+async function loadChapter(parshaIdx, chapterIdx, updateHash = true) {
+  currentParshaIdx = parshaIdx;
+  currentChapterIdx = chapterIdx;
+  const parsha = parshiot[parshaIdx];
+  const ch = parsha.chapters[chapterIdx];
   const res = await fetch(ch.file);
   chapterData = await res.json();
   closeDrawer();
-  renderChapterNav();
+  renderNav();
   renderPeshat(chapterData);
   renderNimukeiRashi(chapterData);
-  if (updateHash) history.replaceState(null, '', `#${ch.id}`);
+  if (updateHash) history.replaceState(null, '', `#${parsha.id}/${ch.id}`);
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 async function init() {
   const res = await fetch('./data/index.json');
   const idx = await res.json();
-  const parsha = idx.books[0].parshiot[0];
-  chapters = parsha.chapters;
-  document.getElementById('parshaLabel').textContent = `${idx.books[0].name} · ${parsha.name}`;
+  parshiot = idx.books[0].parshiot;
 
-  const hashId = location.hash.replace('#', '');
-  const initialIdx = Math.max(0, chapters.findIndex((c) => c.id === hashId));
-  await loadChapter(initialIdx, false);
+  const rawHash = location.hash.replace('#', '');
+  let pi = 0;
+  let ci = 0;
+  if (rawHash.includes('/')) {
+    const [pid, cid] = rawHash.split('/');
+    const foundP = parshiot.findIndex((p) => p.id === pid);
+    if (foundP >= 0) {
+      pi = foundP;
+      const foundC = parshiot[pi].chapters.findIndex((c) => c.id === cid);
+      if (foundC >= 0) ci = foundC;
+    }
+  } else if (rawHash) {
+    const foundC = parshiot[0].chapters.findIndex((c) => c.id === rawHash);
+    if (foundC >= 0) ci = foundC;
+  }
+
+  await loadChapter(pi, ci, false);
 }
 
 init();

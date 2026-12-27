@@ -15,6 +15,18 @@
             { "id": "ch5", "label": "פרק ה׳", "range": "ה׳:א׳ – ה׳:ל״ב", "file": "./data/bereishit/ch5.json" },
             { "id": "ch6", "label": "פרק ו׳", "range": "ו׳:א׳ – ו׳:ח׳", "file": "./data/bereishit/ch6.json" }
           ]
+        },
+        {
+          "id": "noach",
+          "name": "פרשת נח",
+          "chapters": [
+            { "id": "ch6", "label": "פרק ו׳", "range": "ו׳:ט׳ – ו׳:כ״ב", "file": "./data/noach/ch6.json" },
+            { "id": "ch7", "label": "פרק ז׳", "range": "ז׳:א׳ – ז׳:כ״ד", "file": "./data/noach/ch7.json" },
+            { "id": "ch8", "label": "פרק ח׳", "range": "ח׳:א׳ – ח׳:כ״ב", "file": "./data/noach/ch8.json" },
+            { "id": "ch9", "label": "פרק ט׳", "range": "ט׳:א׳ – ט׳:כ״ט", "file": "./data/noach/ch9.json" },
+            { "id": "ch10", "label": "פרק י׳", "range": "י׳:א׳ – י׳:ל״ב", "file": "./data/noach/ch10.json" },
+            { "id": "ch11", "label": "פרק י״א", "range": "י״א:א׳ – י״א:ל״ב", "file": "./data/noach/ch11.json" }
+          ]
         }
       ]
     }
