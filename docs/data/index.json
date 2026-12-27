@@ -39,6 +39,17 @@
             { "id": "ch16", "label": "פרק ט״ז", "range": "ט״ז:א׳ – ט״ז:ט״ז", "file": "./data/lech-lecha/ch16.json" },
             { "id": "ch17", "label": "פרק י״ז", "range": "י״ז:א׳ – י״ז:כ״ז", "file": "./data/lech-lecha/ch17.json" }
           ]
+        },
+        {
+          "id": "vayera",
+          "name": "פרשת וירא",
+          "chapters": [
+            { "id": "ch18", "label": "פרק י״ח", "range": "י״ח:א׳ – י״ח:ל״ג", "file": "./data/vayera/ch18.json" },
+            { "id": "ch19", "label": "פרק י״ט", "range": "י״ט:א׳ – י״ט:ל״ח", "file": "./data/vayera/ch19.json" },
+            { "id": "ch20", "label": "פרק כ׳", "range": "כ׳:א׳ – כ׳:י״ח", "file": "./data/vayera/ch20.json" },
+            { "id": "ch21", "label": "פרק כ״א", "range": "כ״א:א׳ – כ״א:ל״ד", "file": "./data/vayera/ch21.json" },
+            { "id": "ch22", "label": "פרק כ״ב", "range": "כ״ב:א׳ – כ״ב:כ״ד", "file": "./data/vayera/ch22.json" }
+          ]
         }
       ]
     }
