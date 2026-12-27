@@ -27,6 +27,18 @@
             { "id": "ch10", "label": "פרק י׳", "range": "י׳:א׳ – י׳:ל״ב", "file": "./data/noach/ch10.json" },
             { "id": "ch11", "label": "פרק י״א", "range": "י״א:א׳ – י״א:ל״ב", "file": "./data/noach/ch11.json" }
           ]
+        },
+        {
+          "id": "lech-lecha",
+          "name": "פרשת לך לך",
+          "chapters": [
+            { "id": "ch12", "label": "פרק י״ב", "range": "י״ב:א׳ – י״ב:כ׳", "file": "./data/lech-lecha/ch12.json" },
+            { "id": "ch13", "label": "פרק י״ג", "range": "י״ג:א׳ – י״ג:י״ח", "file": "./data/lech-lecha/ch13.json" },
+            { "id": "ch14", "label": "פרק י״ד", "range": "י״ד:א׳ – י״ד:כ״ד", "file": "./data/lech-lecha/ch14.json" },
+            { "id": "ch15", "label": "פרק ט״ו", "range": "ט״ו:א׳ – ט״ו:כ״א", "file": "./data/lech-lecha/ch15.json" },
+            { "id": "ch16", "label": "פרק ט״ז", "range": "ט״ז:א׳ – ט״ז:ט״ז", "file": "./data/lech-lecha/ch16.json" },
+            { "id": "ch17", "label": "פרק י״ז", "range": "י״ז:א׳ – י״ז:כ״ז", "file": "./data/lech-lecha/ch17.json" }
+          ]
         }
       ]
     }
