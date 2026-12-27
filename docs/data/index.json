@@ -57,7 +57,17 @@
           "chapters": [
             { "id": "ch23", "label": "פרק כ״ג", "range": "כ״ג:א׳ – כ״ג:כ׳", "file": "./data/chayei-sarah/ch23.json" },
             { "id": "ch24", "label": "פרק כ״ד", "range": "כ״ד:א׳ – כ״ד:ס״ז", "file": "./data/chayei-sarah/ch24.json" },
-            { "id": "ch25", "label": "פרק כ״ה", "range": "כ״ה:א׳ – כ״ה:י״ח", "file": "./data/chayei-sarah/ch25.json" }
+            { "id": "ch25", "label": "פרק כ״ה (א׳–י״ח)", "range": "כ״ה:א׳ – כ״ה:י״ח", "file": "./data/chayei-sarah/ch25.json" }
+          ]
+        },
+        {
+          "id": "toldot",
+          "name": "פרשת תולדות",
+          "chapters": [
+            { "id": "ch25", "label": "פרק כ״ה (י״ט–ל״ד)", "range": "כ״ה:י״ט – כ״ה:ל״ד", "file": "./data/toldot/ch25.json" },
+            { "id": "ch26", "label": "פרק כ״ו", "range": "כ״ו:א׳ – כ״ו:ל״ה", "file": "./data/toldot/ch26.json" },
+            { "id": "ch27", "label": "פרק כ״ז", "range": "כ״ז:א׳ – כ״ז:מ״ו", "file": "./data/toldot/ch27.json" },
+            { "id": "ch28", "label": "פרק כ״ח (א׳–ט׳)", "range": "כ״ח:א׳ – כ״ח:ט׳", "file": "./data/toldot/ch28.json" }
           ]
         }
       ]
