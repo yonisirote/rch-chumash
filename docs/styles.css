@@ -181,6 +181,7 @@ body {
 
 .comment p {
   margin: 0;
+  white-space: pre-line;
 }
 
 .dibbur {

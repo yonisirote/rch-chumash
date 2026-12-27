@@ -106,12 +106,16 @@ function renderPeshat(data) {
           ? `<button class="essay-ref-link" data-source="${esc(essay.sourceId)}">הרחבה ${esc(essay.num)}</button>`
           : '';
 
+        const citeEl = c.sourceId
+          ? `<button class="cite-link" data-source="${esc(c.sourceId)}">${esc(citeLabel)}</button>`
+          : `<span class="cite-plain">${esc(c.citation)}</span>`;
+
         html += `
           <div class="comment">
             ${summaryHeader}
             <p><span class="dibbur">${esc(c.dibbur)} — </span>${esc(c.text)}</p>
             <div class="comment-meta">
-              <button class="cite-link" data-source="${esc(c.sourceId)}">${esc(citeLabel)}</button>
+              ${citeEl}
               ${essayLink}
             </div>
           </div>
