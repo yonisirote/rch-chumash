@@ -69,6 +69,16 @@
             { "id": "ch27", "label": "פרק כ״ז", "range": "כ״ז:א׳ – כ״ז:מ״ו", "file": "./data/toldot/ch27.json" },
             { "id": "ch28", "label": "פרק כ״ח (א׳–ט׳)", "range": "כ״ח:א׳ – כ״ח:ט׳", "file": "./data/toldot/ch28.json" }
           ]
+        },
+        {
+          "id": "vayetze",
+          "name": "פרשת ויצא",
+          "chapters": [
+            { "id": "ch28", "label": "פרק כ״ח (י׳–כ״ב)", "range": "כ״ח:י׳ – כ״ח:כ״ב", "file": "./data/vayetze/ch28.json" },
+            { "id": "ch29", "label": "פרק כ״ט", "range": "כ״ט:א׳ – כ״ט:ל״ה", "file": "./data/vayetze/ch29.json" },
+            { "id": "ch30", "label": "פרק ל׳", "range": "ל׳:א׳ – ל׳:מ״ג", "file": "./data/vayetze/ch30.json" },
+            { "id": "ch31", "label": "פרק ל״א (ל״א–ל״ב:ג׳)", "range": "ל״א:א׳ – ל״ב:ג׳", "file": "./data/vayetze/ch31.json" }
+          ]
         }
       ]
     }
