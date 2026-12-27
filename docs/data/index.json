@@ -1,0 +1,22 @@
+{
+  "books": [
+    {
+      "id": "bereishit",
+      "name": "בראשית",
+      "parshiot": [
+        {
+          "id": "bereishit",
+          "name": "פרשת בראשית",
+          "chapters": [
+            { "id": "ch1", "label": "פרק א׳", "range": "א׳:א׳ – ב׳:ג׳", "file": "./data/bereishit/ch1.json" },
+            { "id": "ch2", "label": "פרק ב׳", "range": "ב׳:ד׳ – ב׳:כ״ה", "file": "./data/bereishit/ch2.json" },
+            { "id": "ch3", "label": "פרק ג׳", "range": "ג׳:א׳ – ג׳:כ״ד", "file": "./data/bereishit/ch3.json" },
+            { "id": "ch4", "label": "פרק ד׳", "range": "ד׳:א׳ – ד׳:כ״ו", "file": "./data/bereishit/ch4.json" },
+            { "id": "ch5", "label": "פרק ה׳", "range": "ה׳:א׳ – ה׳:ל״ב", "file": "./data/bereishit/ch5.json" },
+            { "id": "ch6", "label": "פרק ו׳", "range": "ו׳:א׳ – ו׳:ח׳", "file": "./data/bereishit/ch6.json" }
+          ]
+        }
+      ]
+    }
+  ]
+}
