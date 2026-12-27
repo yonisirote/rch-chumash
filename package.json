@@ -1,0 +1,15 @@
+{
+  "name": "chumash-harch",
+  "version": "0.1.0",
+  "description": "Chumash HaRCH — Interactive Torah commentary and corpus index of Rabbi Chaim Hirschensohn",
+  "type": "module",
+  "scripts": {
+    "index": "node scripts/build-index.mjs",
+    "search": "node scripts/search-corpus.mjs",
+    "dev": "node web/server.mjs",
+    "start": "node web/server.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^5.6.205"
+  }
+}

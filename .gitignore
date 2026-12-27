@@ -1,0 +1,5 @@
+# Large local source PDFs, SQLite search index, and scratch outputs (never push)
+הרב חיים הירשנזון/
+data/
+node_modules/
+.DS_Store

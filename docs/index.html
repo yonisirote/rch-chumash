@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>חומש הרח״ה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="site-title">חומש הרח״ה</div>
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="chumash" role="tab" aria-selected="true">חומש</button>
+        <button class="tab" data-tab="nimukei" role="tab" aria-selected="false">נימוקי רש״י</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="chapter-bar">
+      <div class="parsha-label" id="parshaLabel">בראשית · פרשת בראשית</div>
+      <nav class="chapter-nav" id="chapterNav" aria-label="בחירת פרק"></nav>
+    </div>
+
+    <!-- TAB 1: CHUMASH (PESHAT) -->
+    <section id="tab-chumash" class="tab-view active">
+      <h1 class="chapter-heading" id="chumashHeading"></h1>
+      <div id="peshatContainer"></div>
+
+      <section class="essays-block" id="essaysBlock">
+        <h2 class="essays-heading">הרחבות ומאמרים</h2>
+        <ol class="essays-list" id="essaysList"></ol>
+      </section>
+    </section>
+
+    <!-- TAB 2: FULL NIMUKEI RASHI -->
+    <section id="tab-nimukei" class="tab-view">
+      <h1 class="chapter-heading" id="nimukeiHeading"></h1>
+      <div id="nimukeiContainer"></div>
+    </section>
+
+    <nav class="pager" id="pager"></nav>
+  </main>
+
+  <!-- ORIGINAL TEXT READER DRAWER -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="sourceDrawer" class="source-drawer hidden" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div id="drawerBook" class="drawer-book"></div>
+        <div id="drawerLocation" class="drawer-location"></div>
+      </div>
+      <button id="drawerClose" class="drawer-close" aria-label="סגור">✕</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
