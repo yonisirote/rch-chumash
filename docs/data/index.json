@@ -50,6 +50,15 @@
             { "id": "ch21", "label": "פרק כ״א", "range": "כ״א:א׳ – כ״א:ל״ד", "file": "./data/vayera/ch21.json" },
             { "id": "ch22", "label": "פרק כ״ב", "range": "כ״ב:א׳ – כ״ב:כ״ד", "file": "./data/vayera/ch22.json" }
           ]
+        },
+        {
+          "id": "chayei-sarah",
+          "name": "פרשת חיי שרה",
+          "chapters": [
+            { "id": "ch23", "label": "פרק כ״ג", "range": "כ״ג:א׳ – כ״ג:כ׳", "file": "./data/chayei-sarah/ch23.json" },
+            { "id": "ch24", "label": "פרק כ״ד", "range": "כ״ד:א׳ – כ״ד:ס״ז", "file": "./data/chayei-sarah/ch24.json" },
+            { "id": "ch25", "label": "פרק כ״ה", "range": "כ״ה:א׳ – כ״ה:י״ח", "file": "./data/chayei-sarah/ch25.json" }
+          ]
         }
       ]
     }
