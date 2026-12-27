@@ -79,6 +79,57 @@
             { "id": "ch30", "label": "פרק ל׳", "range": "ל׳:א׳ – ל׳:מ״ג", "file": "./data/vayetze/ch30.json" },
             { "id": "ch31", "label": "פרק ל״א (ל״א–ל״ב:ג׳)", "range": "ל״א:א׳ – ל״ב:ג׳", "file": "./data/vayetze/ch31.json" }
           ]
+        },
+        {
+          "id": "vayishlach",
+          "name": "פרשת וישלח",
+          "chapters": [
+            { "id": "ch32", "label": "פרק ל״ב (ד׳–ל״ג)", "range": "ל״ב:ד׳ – ל״ב:ל״ג", "file": "./data/vayishlach/ch32.json" },
+            { "id": "ch33", "label": "פרק ל״ג", "range": "ל״ג:א׳ – ל״ג:כ׳", "file": "./data/vayishlach/ch33.json" },
+            { "id": "ch34", "label": "פרק ל״ד", "range": "ל״ד:א׳ – ל״ד:ל״א", "file": "./data/vayishlach/ch34.json" },
+            { "id": "ch35", "label": "פרק ל״ה", "range": "ל״ה:א׳ – ל״ה:כ״ט", "file": "./data/vayishlach/ch35.json" },
+            { "id": "ch36", "label": "פרק ל״ו", "range": "ל״ו:א׳ – ל״ו:מ״ג", "file": "./data/vayishlach/ch36.json" }
+          ]
+        },
+        {
+          "id": "vayeshev",
+          "name": "פרשת וישב",
+          "chapters": [
+            { "id": "ch37", "label": "פרק ל״ז", "range": "ל״ז:א׳ – ל״ז:ל״ו", "file": "./data/vayeshev/ch37.json" },
+            { "id": "ch38", "label": "פרק ל״ח", "range": "ל״ח:א׳ – ל״ח:ל׳", "file": "./data/vayeshev/ch38.json" },
+            { "id": "ch39", "label": "פרק ל״ט", "range": "ל״ט:א׳ – ל״ט:כ״ג", "file": "./data/vayeshev/ch39.json" },
+            { "id": "ch40", "label": "פרק מ׳", "range": "מ׳:א׳ – מ׳:כ״ג", "file": "./data/vayeshev/ch40.json" }
+          ]
+        },
+        {
+          "id": "miketz",
+          "name": "פרשת מקץ",
+          "chapters": [
+            { "id": "ch41", "label": "פרק מ״א", "range": "מ״א:א׳ – מ״א:נ״ז", "file": "./data/miketz/ch41.json" },
+            { "id": "ch42", "label": "פרק מ״ב", "range": "מ״ב:א׳ – מ״ב:ל״ח", "file": "./data/miketz/ch42.json" },
+            { "id": "ch43", "label": "פרק מ״ג", "range": "מ״ג:א׳ – מ״ג:ל״ד", "file": "./data/miketz/ch43.json" },
+            { "id": "ch44", "label": "פרק מ״ד (א׳–י״ז)", "range": "מ״ד:א׳ – מ״ד:י״ז", "file": "./data/miketz/ch44.json" }
+          ]
+        },
+        {
+          "id": "vayigash",
+          "name": "פרשת ויגש",
+          "chapters": [
+            { "id": "ch44", "label": "פרק מ״ד (י״ח–ל״ד)", "range": "מ״ד:י״ח – מ״ד:ל״ד", "file": "./data/vayigash/ch44.json" },
+            { "id": "ch45", "label": "פרק מ״ה", "range": "מ״ה:א׳ – מ״ה:כ״ח", "file": "./data/vayigash/ch45.json" },
+            { "id": "ch46", "label": "פרק מ״ו", "range": "מ״ו:א׳ – מ״ו:ל״ד", "file": "./data/vayigash/ch46.json" },
+            { "id": "ch47", "label": "פרק מ״ז (א׳–כ״ז)", "range": "מ״ז:א׳ – מ״ז:כ״ז", "file": "./data/vayigash/ch47.json" }
+          ]
+        },
+        {
+          "id": "vayechi",
+          "name": "פרשת ויחי",
+          "chapters": [
+            { "id": "ch47", "label": "פרק מ״ז (כ״ח–ל״א)", "range": "מ״ז:כ״ח – מ״ז:ל״א", "file": "./data/vayechi/ch47.json" },
+            { "id": "ch48", "label": "פרק מ״ח", "range": "מ״ח:א׳ – מ״ח:כ״ב", "file": "./data/vayechi/ch48.json" },
+            { "id": "ch49", "label": "פרק מ״ט", "range": "מ״ט:א׳ – מ״ט:ל״ג", "file": "./data/vayechi/ch49.json" },
+            { "id": "ch50", "label": "פרק נ׳", "range": "נ׳:א׳ – נ׳:כ״ו", "file": "./data/vayechi/ch50.json" }
+          ]
         }
       ]
     }
