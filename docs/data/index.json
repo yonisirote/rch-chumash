@@ -8,127 +8,402 @@
           "id": "bereishit",
           "name": "פרשת בראשית",
           "chapters": [
-            { "id": "ch1", "label": "פרק א׳", "range": "א׳:א׳ – ב׳:ג׳", "file": "./data/bereishit/ch1.json" },
-            { "id": "ch2", "label": "פרק ב׳", "range": "ב׳:ד׳ – ב׳:כ״ה", "file": "./data/bereishit/ch2.json" },
-            { "id": "ch3", "label": "פרק ג׳", "range": "ג׳:א׳ – ג׳:כ״ד", "file": "./data/bereishit/ch3.json" },
-            { "id": "ch4", "label": "פרק ד׳", "range": "ד׳:א׳ – ד׳:כ״ו", "file": "./data/bereishit/ch4.json" },
-            { "id": "ch5", "label": "פרק ה׳", "range": "ה׳:א׳ – ה׳:ל״ב", "file": "./data/bereishit/ch5.json" },
-            { "id": "ch6", "label": "פרק ו׳", "range": "ו׳:א׳ – ו׳:ח׳", "file": "./data/bereishit/ch6.json" }
+            {
+              "id": "ch1",
+              "label": "פרק א׳",
+              "range": "א׳:א׳ – ב׳:ג׳",
+              "file": "./data/bereishit/ch1.json"
+            },
+            {
+              "id": "ch2",
+              "label": "פרק ב׳",
+              "range": "ב׳:ד׳ – ב׳:כ״ה",
+              "file": "./data/bereishit/ch2.json"
+            },
+            {
+              "id": "ch3",
+              "label": "פרק ג׳",
+              "range": "ג׳:א׳ – ג׳:כ״ד",
+              "file": "./data/bereishit/ch3.json"
+            },
+            {
+              "id": "ch4",
+              "label": "פרק ד׳",
+              "range": "ד׳:א׳ – ד׳:כ״ו",
+              "file": "./data/bereishit/ch4.json"
+            },
+            {
+              "id": "ch5",
+              "label": "פרק ה׳",
+              "range": "ה׳:א׳ – ה׳:ל״ב",
+              "file": "./data/bereishit/ch5.json"
+            },
+            {
+              "id": "ch6",
+              "label": "פרק ו׳",
+              "range": "ו׳:א׳ – ו׳:ח׳",
+              "file": "./data/bereishit/ch6.json"
+            }
           ]
         },
         {
           "id": "noach",
           "name": "פרשת נח",
           "chapters": [
-            { "id": "ch6", "label": "פרק ו׳", "range": "ו׳:ט׳ – ו׳:כ״ב", "file": "./data/noach/ch6.json" },
-            { "id": "ch7", "label": "פרק ז׳", "range": "ז׳:א׳ – ז׳:כ״ד", "file": "./data/noach/ch7.json" },
-            { "id": "ch8", "label": "פרק ח׳", "range": "ח׳:א׳ – ח׳:כ״ב", "file": "./data/noach/ch8.json" },
-            { "id": "ch9", "label": "פרק ט׳", "range": "ט׳:א׳ – ט׳:כ״ט", "file": "./data/noach/ch9.json" },
-            { "id": "ch10", "label": "פרק י׳", "range": "י׳:א׳ – י׳:ל״ב", "file": "./data/noach/ch10.json" },
-            { "id": "ch11", "label": "פרק י״א", "range": "י״א:א׳ – י״א:ל״ב", "file": "./data/noach/ch11.json" }
+            {
+              "id": "ch6",
+              "label": "פרק ו׳",
+              "range": "ו׳:ט׳ – ו׳:כ״ב",
+              "file": "./data/noach/ch6.json"
+            },
+            {
+              "id": "ch7",
+              "label": "פרק ז׳",
+              "range": "ז׳:א׳ – ז׳:כ״ד",
+              "file": "./data/noach/ch7.json"
+            },
+            {
+              "id": "ch8",
+              "label": "פרק ח׳",
+              "range": "ח׳:א׳ – ח׳:כ״ב",
+              "file": "./data/noach/ch8.json"
+            },
+            {
+              "id": "ch9",
+              "label": "פרק ט׳",
+              "range": "ט׳:א׳ – ט׳:כ״ט",
+              "file": "./data/noach/ch9.json"
+            },
+            {
+              "id": "ch10",
+              "label": "פרק י׳",
+              "range": "י׳:א׳ – י׳:ל״ב",
+              "file": "./data/noach/ch10.json"
+            },
+            {
+              "id": "ch11",
+              "label": "פרק י״א",
+              "range": "י״א:א׳ – י״א:ל״ב",
+              "file": "./data/noach/ch11.json"
+            }
           ]
         },
         {
           "id": "lech-lecha",
           "name": "פרשת לך לך",
           "chapters": [
-            { "id": "ch12", "label": "פרק י״ב", "range": "י״ב:א׳ – י״ב:כ׳", "file": "./data/lech-lecha/ch12.json" },
-            { "id": "ch13", "label": "פרק י״ג", "range": "י״ג:א׳ – י״ג:י״ח", "file": "./data/lech-lecha/ch13.json" },
-            { "id": "ch14", "label": "פרק י״ד", "range": "י״ד:א׳ – י״ד:כ״ד", "file": "./data/lech-lecha/ch14.json" },
-            { "id": "ch15", "label": "פרק ט״ו", "range": "ט״ו:א׳ – ט״ו:כ״א", "file": "./data/lech-lecha/ch15.json" },
-            { "id": "ch16", "label": "פרק ט״ז", "range": "ט״ז:א׳ – ט״ז:ט״ז", "file": "./data/lech-lecha/ch16.json" },
-            { "id": "ch17", "label": "פרק י״ז", "range": "י״ז:א׳ – י״ז:כ״ז", "file": "./data/lech-lecha/ch17.json" }
+            {
+              "id": "ch12",
+              "label": "פרק י״ב",
+              "range": "י״ב:א׳ – י״ב:כ׳",
+              "file": "./data/lech-lecha/ch12.json"
+            },
+            {
+              "id": "ch13",
+              "label": "פרק י״ג",
+              "range": "י״ג:א׳ – י״ג:י״ח",
+              "file": "./data/lech-lecha/ch13.json"
+            },
+            {
+              "id": "ch14",
+              "label": "פרק י״ד",
+              "range": "י״ד:א׳ – י״ד:כ״ד",
+              "file": "./data/lech-lecha/ch14.json"
+            },
+            {
+              "id": "ch15",
+              "label": "פרק ט״ו",
+              "range": "ט״ו:א׳ – ט״ו:כ״א",
+              "file": "./data/lech-lecha/ch15.json"
+            },
+            {
+              "id": "ch16",
+              "label": "פרק ט״ז",
+              "range": "ט״ז:א׳ – ט״ז:ט״ז",
+              "file": "./data/lech-lecha/ch16.json"
+            },
+            {
+              "id": "ch17",
+              "label": "פרק י״ז",
+              "range": "י״ז:א׳ – י״ז:כ״ז",
+              "file": "./data/lech-lecha/ch17.json"
+            }
           ]
         },
         {
           "id": "vayera",
           "name": "פרשת וירא",
           "chapters": [
-            { "id": "ch18", "label": "פרק י״ח", "range": "י״ח:א׳ – י״ח:ל״ג", "file": "./data/vayera/ch18.json" },
-            { "id": "ch19", "label": "פרק י״ט", "range": "י״ט:א׳ – י״ט:ל״ח", "file": "./data/vayera/ch19.json" },
-            { "id": "ch20", "label": "פרק כ׳", "range": "כ׳:א׳ – כ׳:י״ח", "file": "./data/vayera/ch20.json" },
-            { "id": "ch21", "label": "פרק כ״א", "range": "כ״א:א׳ – כ״א:ל״ד", "file": "./data/vayera/ch21.json" },
-            { "id": "ch22", "label": "פרק כ״ב", "range": "כ״ב:א׳ – כ״ב:כ״ד", "file": "./data/vayera/ch22.json" }
+            {
+              "id": "ch18",
+              "label": "פרק י״ח",
+              "range": "י״ח:א׳ – י״ח:ל״ג",
+              "file": "./data/vayera/ch18.json"
+            },
+            {
+              "id": "ch19",
+              "label": "פרק י״ט",
+              "range": "י״ט:א׳ – י״ט:ל״ח",
+              "file": "./data/vayera/ch19.json"
+            },
+            {
+              "id": "ch20",
+              "label": "פרק כ׳",
+              "range": "כ׳:א׳ – כ׳:י״ח",
+              "file": "./data/vayera/ch20.json"
+            },
+            {
+              "id": "ch21",
+              "label": "פרק כ״א",
+              "range": "כ״א:א׳ – כ״א:ל״ד",
+              "file": "./data/vayera/ch21.json"
+            },
+            {
+              "id": "ch22",
+              "label": "פרק כ״ב",
+              "range": "כ״ב:א׳ – כ״ב:כ״ד",
+              "file": "./data/vayera/ch22.json"
+            }
           ]
         },
         {
           "id": "chayei-sarah",
           "name": "פרשת חיי שרה",
           "chapters": [
-            { "id": "ch23", "label": "פרק כ״ג", "range": "כ״ג:א׳ – כ״ג:כ׳", "file": "./data/chayei-sarah/ch23.json" },
-            { "id": "ch24", "label": "פרק כ״ד", "range": "כ״ד:א׳ – כ״ד:ס״ז", "file": "./data/chayei-sarah/ch24.json" },
-            { "id": "ch25", "label": "פרק כ״ה (א׳–י״ח)", "range": "כ״ה:א׳ – כ״ה:י״ח", "file": "./data/chayei-sarah/ch25.json" }
+            {
+              "id": "ch23",
+              "label": "פרק כ״ג",
+              "range": "כ״ג:א׳ – כ״ג:כ׳",
+              "file": "./data/chayei-sarah/ch23.json"
+            },
+            {
+              "id": "ch24",
+              "label": "פרק כ״ד",
+              "range": "כ״ד:א׳ – כ״ד:ס״ז",
+              "file": "./data/chayei-sarah/ch24.json"
+            },
+            {
+              "id": "ch25",
+              "label": "פרק כ״ה (א׳–י״ח)",
+              "range": "כ״ה:א׳ – כ״ה:י״ח",
+              "file": "./data/chayei-sarah/ch25.json"
+            }
           ]
         },
         {
           "id": "toldot",
           "name": "פרשת תולדות",
           "chapters": [
-            { "id": "ch25", "label": "פרק כ״ה (י״ט–ל״ד)", "range": "כ״ה:י״ט – כ״ה:ל״ד", "file": "./data/toldot/ch25.json" },
-            { "id": "ch26", "label": "פרק כ״ו", "range": "כ״ו:א׳ – כ״ו:ל״ה", "file": "./data/toldot/ch26.json" },
-            { "id": "ch27", "label": "פרק כ״ז", "range": "כ״ז:א׳ – כ״ז:מ״ו", "file": "./data/toldot/ch27.json" },
-            { "id": "ch28", "label": "פרק כ״ח (א׳–ט׳)", "range": "כ״ח:א׳ – כ״ח:ט׳", "file": "./data/toldot/ch28.json" }
+            {
+              "id": "ch25",
+              "label": "פרק כ״ה (י״ט–ל״ד)",
+              "range": "כ״ה:י״ט – כ״ה:ל״ד",
+              "file": "./data/toldot/ch25.json"
+            },
+            {
+              "id": "ch26",
+              "label": "פרק כ״ו",
+              "range": "כ״ו:א׳ – כ״ו:ל״ה",
+              "file": "./data/toldot/ch26.json"
+            },
+            {
+              "id": "ch27",
+              "label": "פרק כ״ז",
+              "range": "כ״ז:א׳ – כ״ז:מ״ו",
+              "file": "./data/toldot/ch27.json"
+            },
+            {
+              "id": "ch28",
+              "label": "פרק כ״ח (א׳–ט׳)",
+              "range": "כ״ח:א׳ – כ״ח:ט׳",
+              "file": "./data/toldot/ch28.json"
+            }
           ]
         },
         {
           "id": "vayetze",
           "name": "פרשת ויצא",
           "chapters": [
-            { "id": "ch28", "label": "פרק כ״ח (י׳–כ״ב)", "range": "כ״ח:י׳ – כ״ח:כ״ב", "file": "./data/vayetze/ch28.json" },
-            { "id": "ch29", "label": "פרק כ״ט", "range": "כ״ט:א׳ – כ״ט:ל״ה", "file": "./data/vayetze/ch29.json" },
-            { "id": "ch30", "label": "פרק ל׳", "range": "ל׳:א׳ – ל׳:מ״ג", "file": "./data/vayetze/ch30.json" },
-            { "id": "ch31", "label": "פרק ל״א (ל״א–ל״ב:ג׳)", "range": "ל״א:א׳ – ל״ב:ג׳", "file": "./data/vayetze/ch31.json" }
+            {
+              "id": "ch28",
+              "label": "פרק כ״ח (י׳–כ״ב)",
+              "range": "כ״ח:י׳ – כ״ח:כ״ב",
+              "file": "./data/vayetze/ch28.json"
+            },
+            {
+              "id": "ch29",
+              "label": "פרק כ״ט",
+              "range": "כ״ט:א׳ – כ״ט:ל״ה",
+              "file": "./data/vayetze/ch29.json"
+            },
+            {
+              "id": "ch30",
+              "label": "פרק ל׳",
+              "range": "ל׳:א׳ – ל׳:מ״ג",
+              "file": "./data/vayetze/ch30.json"
+            },
+            {
+              "id": "ch31",
+              "label": "פרק ל״א (ל״א–ל״ב:ג׳)",
+              "range": "ל״א:א׳ – ל״ב:ג׳",
+              "file": "./data/vayetze/ch31.json"
+            }
           ]
         },
         {
           "id": "vayishlach",
           "name": "פרשת וישלח",
           "chapters": [
-            { "id": "ch32", "label": "פרק ל״ב (ד׳–ל״ג)", "range": "ל״ב:ד׳ – ל״ב:ל״ג", "file": "./data/vayishlach/ch32.json" },
-            { "id": "ch33", "label": "פרק ל״ג", "range": "ל״ג:א׳ – ל״ג:כ׳", "file": "./data/vayishlach/ch33.json" },
-            { "id": "ch34", "label": "פרק ל״ד", "range": "ל״ד:א׳ – ל״ד:ל״א", "file": "./data/vayishlach/ch34.json" },
-            { "id": "ch35", "label": "פרק ל״ה", "range": "ל״ה:א׳ – ל״ה:כ״ט", "file": "./data/vayishlach/ch35.json" },
-            { "id": "ch36", "label": "פרק ל״ו", "range": "ל״ו:א׳ – ל״ו:מ״ג", "file": "./data/vayishlach/ch36.json" }
+            {
+              "id": "ch32",
+              "label": "פרק ל״ב (ד׳–ל״ג)",
+              "range": "ל״ב:ד׳ – ל״ב:ל״ג",
+              "file": "./data/vayishlach/ch32.json"
+            },
+            {
+              "id": "ch33",
+              "label": "פרק ל״ג",
+              "range": "ל״ג:א׳ – ל״ג:כ׳",
+              "file": "./data/vayishlach/ch33.json"
+            },
+            {
+              "id": "ch34",
+              "label": "פרק ל״ד",
+              "range": "ל״ד:א׳ – ל״ד:ל״א",
+              "file": "./data/vayishlach/ch34.json"
+            },
+            {
+              "id": "ch35",
+              "label": "פרק ל״ה",
+              "range": "ל״ה:א׳ – ל״ה:כ״ט",
+              "file": "./data/vayishlach/ch35.json"
+            },
+            {
+              "id": "ch36",
+              "label": "פרק ל״ו",
+              "range": "ל״ו:א׳ – ל״ו:מ״ג",
+              "file": "./data/vayishlach/ch36.json"
+            }
           ]
         },
         {
           "id": "vayeshev",
           "name": "פרשת וישב",
           "chapters": [
-            { "id": "ch37", "label": "פרק ל״ז", "range": "ל״ז:א׳ – ל״ז:ל״ו", "file": "./data/vayeshev/ch37.json" },
-            { "id": "ch38", "label": "פרק ל״ח", "range": "ל״ח:א׳ – ל״ח:ל׳", "file": "./data/vayeshev/ch38.json" },
-            { "id": "ch39", "label": "פרק ל״ט", "range": "ל״ט:א׳ – ל״ט:כ״ג", "file": "./data/vayeshev/ch39.json" },
-            { "id": "ch40", "label": "פרק מ׳", "range": "מ׳:א׳ – מ׳:כ״ג", "file": "./data/vayeshev/ch40.json" }
+            {
+              "id": "ch37",
+              "label": "פרק ל״ז",
+              "range": "ל״ז:א׳ – ל״ז:ל״ו",
+              "file": "./data/vayeshev/ch37.json"
+            },
+            {
+              "id": "ch38",
+              "label": "פרק ל״ח",
+              "range": "ל״ח:א׳ – ל״ח:ל׳",
+              "file": "./data/vayeshev/ch38.json"
+            },
+            {
+              "id": "ch39",
+              "label": "פרק ל״ט",
+              "range": "ל״ט:א׳ – ל״ט:כ״ג",
+              "file": "./data/vayeshev/ch39.json"
+            },
+            {
+              "id": "ch40",
+              "label": "פרק מ׳",
+              "range": "מ׳:א׳ – מ׳:כ״ג",
+              "file": "./data/vayeshev/ch40.json"
+            }
           ]
         },
         {
           "id": "miketz",
           "name": "פרשת מקץ",
           "chapters": [
-            { "id": "ch41", "label": "פרק מ״א", "range": "מ״א:א׳ – מ״א:נ״ז", "file": "./data/miketz/ch41.json" },
-            { "id": "ch42", "label": "פרק מ״ב", "range": "מ״ב:א׳ – מ״ב:ל״ח", "file": "./data/miketz/ch42.json" },
-            { "id": "ch43", "label": "פרק מ״ג", "range": "מ״ג:א׳ – מ״ג:ל״ד", "file": "./data/miketz/ch43.json" },
-            { "id": "ch44", "label": "פרק מ״ד (א׳–י״ז)", "range": "מ״ד:א׳ – מ״ד:י״ז", "file": "./data/miketz/ch44.json" }
+            {
+              "id": "ch41",
+              "label": "פרק מ״א",
+              "range": "מ״א:א׳ – מ״א:נ״ז",
+              "file": "./data/miketz/ch41.json"
+            },
+            {
+              "id": "ch42",
+              "label": "פרק מ״ב",
+              "range": "מ״ב:א׳ – מ״ב:ל״ח",
+              "file": "./data/miketz/ch42.json"
+            },
+            {
+              "id": "ch43",
+              "label": "פרק מ״ג",
+              "range": "מ״ג:א׳ – מ״ג:ל״ד",
+              "file": "./data/miketz/ch43.json"
+            },
+            {
+              "id": "ch44",
+              "label": "פרק מ״ד (א׳–י״ז)",
+              "range": "מ״ד:א׳ – מ״ד:י״ז",
+              "file": "./data/miketz/ch44.json"
+            }
           ]
         },
         {
           "id": "vayigash",
           "name": "פרשת ויגש",
           "chapters": [
-            { "id": "ch44", "label": "פרק מ״ד (י״ח–ל״ד)", "range": "מ״ד:י״ח – מ״ד:ל״ד", "file": "./data/vayigash/ch44.json" },
-            { "id": "ch45", "label": "פרק מ״ה", "range": "מ״ה:א׳ – מ״ה:כ״ח", "file": "./data/vayigash/ch45.json" },
-            { "id": "ch46", "label": "פרק מ״ו", "range": "מ״ו:א׳ – מ״ו:ל״ד", "file": "./data/vayigash/ch46.json" },
-            { "id": "ch47", "label": "פרק מ״ז (א׳–כ״ז)", "range": "מ״ז:א׳ – מ״ז:כ״ז", "file": "./data/vayigash/ch47.json" }
+            {
+              "id": "ch44",
+              "label": "פרק מ״ד (י״ח–ל״ד)",
+              "range": "מ״ד:י״ח – מ״ד:ל״ד",
+              "file": "./data/vayigash/ch44.json"
+            },
+            {
+              "id": "ch45",
+              "label": "פרק מ״ה",
+              "range": "מ״ה:א׳ – מ״ה:כ״ח",
+              "file": "./data/vayigash/ch45.json"
+            },
+            {
+              "id": "ch46",
+              "label": "פרק מ״ו",
+              "range": "מ״ו:א׳ – מ״ו:ל״ד",
+              "file": "./data/vayigash/ch46.json"
+            },
+            {
+              "id": "ch47",
+              "label": "פרק מ״ז (א׳–כ״ז)",
+              "range": "מ״ז:א׳ – מ״ז:כ״ז",
+              "file": "./data/vayigash/ch47.json"
+            }
           ]
         },
         {
           "id": "vayechi",
           "name": "פרשת ויחי",
           "chapters": [
-            { "id": "ch47", "label": "פרק מ״ז (כ״ח–ל״א)", "range": "מ״ז:כ״ח – מ״ז:ל״א", "file": "./data/vayechi/ch47.json" },
-            { "id": "ch48", "label": "פרק מ״ח", "range": "מ״ח:א׳ – מ״ח:כ״ב", "file": "./data/vayechi/ch48.json" },
-            { "id": "ch49", "label": "פרק מ״ט", "range": "מ״ט:א׳ – מ״ט:ל״ג", "file": "./data/vayechi/ch49.json" },
-            { "id": "ch50", "label": "פרק נ׳", "range": "נ׳:א׳ – נ׳:כ״ו", "file": "./data/vayechi/ch50.json" }
+            {
+              "id": "ch47",
+              "label": "פרק מ״ז (כ״ח–ל״א)",
+              "range": "מ״ז:כ״ח – מ״ז:ל״א",
+              "file": "./data/vayechi/ch47.json"
+            },
+            {
+              "id": "ch48",
+              "label": "פרק מ״ח",
+              "range": "מ״ח:א׳ – מ״ח:כ״ב",
+              "file": "./data/vayechi/ch48.json"
+            },
+            {
+              "id": "ch49",
+              "label": "פרק מ״ט",
+              "range": "מ״ט:א׳ – מ״ט:ל״ג",
+              "file": "./data/vayechi/ch49.json"
+            },
+            {
+              "id": "ch50",
+              "label": "פרק נ׳",
+              "range": "נ׳:א׳ – נ׳:כ״ו",
+              "file": "./data/vayechi/ch50.json"
+            }
           ]
         }
       ]
@@ -141,111 +416,542 @@
           "id": "shemot",
           "name": "פרשת שמות",
           "chapters": [
-            { "id": "ch1", "label": "פרק א׳", "range": "א׳:א׳ – א׳:כ״ב", "file": "./data/shemot/ch1.json" },
-            { "id": "ch2", "label": "פרק ב׳", "range": "ב׳:א׳ – ב׳:כ״ה", "file": "./data/shemot/ch2.json" },
-            { "id": "ch3", "label": "פרק ג׳", "range": "ג׳:א׳ – ג׳:כ״ב", "file": "./data/shemot/ch3.json" },
-            { "id": "ch4", "label": "פרק ד׳", "range": "ד׳:א׳ – ד׳:ל״א", "file": "./data/shemot/ch4.json" },
-            { "id": "ch5", "label": "פרק ה׳", "range": "ה׳:א׳ – ה׳:כ״ג", "file": "./data/shemot/ch5.json" },
-            { "id": "ch6", "label": "פרק ו׳ (א׳)", "range": "ו׳:א׳", "file": "./data/shemot/ch6.json" }
+            {
+              "id": "ch1",
+              "label": "פרק א׳",
+              "range": "א׳:א׳ – א׳:כ״ב",
+              "file": "./data/shemot/ch1.json"
+            },
+            {
+              "id": "ch2",
+              "label": "פרק ב׳",
+              "range": "ב׳:א׳ – ב׳:כ״ה",
+              "file": "./data/shemot/ch2.json"
+            },
+            {
+              "id": "ch3",
+              "label": "פרק ג׳",
+              "range": "ג׳:א׳ – ג׳:כ״ב",
+              "file": "./data/shemot/ch3.json"
+            },
+            {
+              "id": "ch4",
+              "label": "פרק ד׳",
+              "range": "ד׳:א׳ – ד׳:ל״א",
+              "file": "./data/shemot/ch4.json"
+            },
+            {
+              "id": "ch5",
+              "label": "פרק ה׳",
+              "range": "ה׳:א׳ – ה׳:כ״ג",
+              "file": "./data/shemot/ch5.json"
+            },
+            {
+              "id": "ch6",
+              "label": "פרק ו׳ (א׳)",
+              "range": "ו׳:א׳",
+              "file": "./data/shemot/ch6.json"
+            }
           ]
         },
         {
           "id": "vaera",
           "name": "פרשת וארא",
           "chapters": [
-            { "id": "ch6", "label": "פרק ו׳ (ב׳–ל׳)", "range": "ו׳:ב׳ – ו׳:ל׳", "file": "./data/vaera/ch6.json" },
-            { "id": "ch7", "label": "פרק ז׳", "range": "ז׳:א׳ – ז׳:כ״ט", "file": "./data/vaera/ch7.json" },
-            { "id": "ch8", "label": "פרק ח׳", "range": "ח׳:א׳ – ח׳:כ״ח", "file": "./data/vaera/ch8.json" },
-            { "id": "ch9", "label": "פרק ט׳", "range": "ט׳:א׳ – ט׳:ל״ה", "file": "./data/vaera/ch9.json" }
+            {
+              "id": "ch6",
+              "label": "פרק ו׳ (ב׳–ל׳)",
+              "range": "ו׳:ב׳ – ו׳:ל׳",
+              "file": "./data/vaera/ch6.json"
+            },
+            {
+              "id": "ch7",
+              "label": "פרק ז׳",
+              "range": "ז׳:א׳ – ז׳:כ״ט",
+              "file": "./data/vaera/ch7.json"
+            },
+            {
+              "id": "ch8",
+              "label": "פרק ח׳",
+              "range": "ח׳:א׳ – ח׳:כ״ח",
+              "file": "./data/vaera/ch8.json"
+            },
+            {
+              "id": "ch9",
+              "label": "פרק ט׳",
+              "range": "ט׳:א׳ – ט׳:ל״ה",
+              "file": "./data/vaera/ch9.json"
+            }
           ]
         },
         {
           "id": "bo",
           "name": "פרשת בא",
           "chapters": [
-            { "id": "ch10", "label": "פרק י׳", "range": "י׳:א׳ – י׳:כ״ט", "file": "./data/bo/ch10.json" },
-            { "id": "ch11", "label": "פרק י״א", "range": "י״א:א׳ – י״א:י׳", "file": "./data/bo/ch11.json" },
-            { "id": "ch12", "label": "פרק י״ב", "range": "י״ב:א׳ – י״ב:נ״א", "file": "./data/bo/ch12.json" },
-            { "id": "ch13", "label": "פרק י״ג (א׳–ט״ז)", "range": "י״ג:א׳ – י״ג:ט״ז", "file": "./data/bo/ch13.json" }
+            {
+              "id": "ch10",
+              "label": "פרק י׳",
+              "range": "י׳:א׳ – י׳:כ״ט",
+              "file": "./data/bo/ch10.json"
+            },
+            {
+              "id": "ch11",
+              "label": "פרק י״א",
+              "range": "י״א:א׳ – י״א:י׳",
+              "file": "./data/bo/ch11.json"
+            },
+            {
+              "id": "ch12",
+              "label": "פרק י״ב",
+              "range": "י״ב:א׳ – י״ב:נ״א",
+              "file": "./data/bo/ch12.json"
+            },
+            {
+              "id": "ch13",
+              "label": "פרק י״ג (א׳–ט״ז)",
+              "range": "י״ג:א׳ – י״ג:ט״ז",
+              "file": "./data/bo/ch13.json"
+            }
           ]
         },
         {
           "id": "beshalach",
           "name": "פרשת בשלח",
           "chapters": [
-            { "id": "ch13", "label": "פרק י״ג (י״ז–כ״ב)", "range": "י״ג:י״ז – י״ג:כ״ב", "file": "./data/beshalach/ch13.json" },
-            { "id": "ch14", "label": "פרק י״ד", "range": "י״ד:א׳ – י״ד:ל״א", "file": "./data/beshalach/ch14.json" },
-            { "id": "ch15", "label": "פרק ט״ו", "range": "ט״ו:א׳ – ט״ו:כ״ז", "file": "./data/beshalach/ch15.json" },
-            { "id": "ch16", "label": "פרק ט״ז", "range": "ט״ז:א׳ – ט״ז:ל״ו", "file": "./data/beshalach/ch16.json" },
-            { "id": "ch17", "label": "פרק י״ז", "range": "י״ז:א׳ – י״ז:ט״ז", "file": "./data/beshalach/ch17.json" }
+            {
+              "id": "ch13",
+              "label": "פרק י״ג (י״ז–כ״ב)",
+              "range": "י״ג:י״ז – י״ג:כ״ב",
+              "file": "./data/beshalach/ch13.json"
+            },
+            {
+              "id": "ch14",
+              "label": "פרק י״ד",
+              "range": "י״ד:א׳ – י״ד:ל״א",
+              "file": "./data/beshalach/ch14.json"
+            },
+            {
+              "id": "ch15",
+              "label": "פרק ט״ו",
+              "range": "ט״ו:א׳ – ט״ו:כ״ז",
+              "file": "./data/beshalach/ch15.json"
+            },
+            {
+              "id": "ch16",
+              "label": "פרק ט״ז",
+              "range": "ט״ז:א׳ – ט״ז:ל״ו",
+              "file": "./data/beshalach/ch16.json"
+            },
+            {
+              "id": "ch17",
+              "label": "פרק י״ז",
+              "range": "י״ז:א׳ – י״ז:ט״ז",
+              "file": "./data/beshalach/ch17.json"
+            }
           ]
         },
         {
           "id": "yitro",
           "name": "פרשת יתרו",
           "chapters": [
-            { "id": "ch18", "label": "פרק י״ח", "range": "י״ח:א׳ – י״ח:כ״ז", "file": "./data/yitro/ch18.json" },
-            { "id": "ch19", "label": "פרק י״ט", "range": "י״ט:א׳ – י״ט:כ״ה", "file": "./data/yitro/ch19.json" },
-            { "id": "ch20", "label": "פרק כ׳", "range": "כ׳:א׳ – כ׳:כ״ג", "file": "./data/yitro/ch20.json" }
+            {
+              "id": "ch18",
+              "label": "פרק י״ח",
+              "range": "י״ח:א׳ – י״ח:כ״ז",
+              "file": "./data/yitro/ch18.json"
+            },
+            {
+              "id": "ch19",
+              "label": "פרק י״ט",
+              "range": "י״ט:א׳ – י״ט:כ״ה",
+              "file": "./data/yitro/ch19.json"
+            },
+            {
+              "id": "ch20",
+              "label": "פרק כ׳",
+              "range": "כ׳:א׳ – כ׳:כ״ג",
+              "file": "./data/yitro/ch20.json"
+            }
           ]
         },
         {
           "id": "mishpatim",
           "name": "פרשת משפטים",
           "chapters": [
-            { "id": "ch21", "label": "פרק כ״א", "range": "כ״א:א׳ – כ״א:ל״ז", "file": "./data/mishpatim/ch21.json" },
-            { "id": "ch22", "label": "פרק כ״ב", "range": "כ״ב:א׳ – כ״ב:ל׳", "file": "./data/mishpatim/ch22.json" },
-            { "id": "ch23", "label": "פרק כ״ג", "range": "כ״ג:א׳ – כ״ג:ל״ג", "file": "./data/mishpatim/ch23.json" },
-            { "id": "ch24", "label": "פרק כ״ד", "range": "כ״ד:א׳ – כ״ד:י״ח", "file": "./data/mishpatim/ch24.json" }
+            {
+              "id": "ch21",
+              "label": "פרק כ״א",
+              "range": "כ״א:א׳ – כ״א:ל״ז",
+              "file": "./data/mishpatim/ch21.json"
+            },
+            {
+              "id": "ch22",
+              "label": "פרק כ״ב",
+              "range": "כ״ב:א׳ – כ״ב:ל׳",
+              "file": "./data/mishpatim/ch22.json"
+            },
+            {
+              "id": "ch23",
+              "label": "פרק כ״ג",
+              "range": "כ״ג:א׳ – כ״ג:ל״ג",
+              "file": "./data/mishpatim/ch23.json"
+            },
+            {
+              "id": "ch24",
+              "label": "פרק כ״ד",
+              "range": "כ״ד:א׳ – כ״ד:י״ח",
+              "file": "./data/mishpatim/ch24.json"
+            }
           ]
         },
         {
           "id": "terumah",
           "name": "פרשת תרומה",
           "chapters": [
-            { "id": "ch25", "label": "פרק כ״ה", "range": "כ״ה:א׳ – כ״ה:מ׳", "file": "./data/terumah/ch25.json" },
-            { "id": "ch26", "label": "פרק כ״ו", "range": "כ״ו:א׳ – כ״ו:ל״ז", "file": "./data/terumah/ch26.json" },
-            { "id": "ch27", "label": "פרק כ״ז (א׳–י״ט)", "range": "כ״ז:א׳ – כ״ז:י״ט", "file": "./data/terumah/ch27.json" }
+            {
+              "id": "ch25",
+              "label": "פרק כ״ה",
+              "range": "כ״ה:א׳ – כ״ה:מ׳",
+              "file": "./data/terumah/ch25.json"
+            },
+            {
+              "id": "ch26",
+              "label": "פרק כ״ו",
+              "range": "כ״ו:א׳ – כ״ו:ל״ז",
+              "file": "./data/terumah/ch26.json"
+            },
+            {
+              "id": "ch27",
+              "label": "פרק כ״ז (א׳–י״ט)",
+              "range": "כ״ז:א׳ – כ״ז:י״ט",
+              "file": "./data/terumah/ch27.json"
+            }
           ]
         },
         {
           "id": "tetzaveh",
           "name": "פרשת תצוה",
           "chapters": [
-            { "id": "ch27", "label": "פרק כ״ז (כ׳–כ״א)", "range": "כ״ז:כ׳ – כ״ז:כ״א", "file": "./data/tetzaveh/ch27.json" },
-            { "id": "ch28", "label": "פרק כ״ח", "range": "כ״ח:א׳ – כ״ח:מ״ג", "file": "./data/tetzaveh/ch28.json" },
-            { "id": "ch29", "label": "פרק כ״ט", "range": "כ״ט:א׳ – כ״ט:מ״ו", "file": "./data/tetzaveh/ch29.json" },
-            { "id": "ch30", "label": "פרק ל׳ (א׳–י׳)", "range": "ל׳:א׳ – ל׳:י׳", "file": "./data/tetzaveh/ch30.json" }
+            {
+              "id": "ch27",
+              "label": "פרק כ״ז (כ׳–כ״א)",
+              "range": "כ״ז:כ׳ – כ״ז:כ״א",
+              "file": "./data/tetzaveh/ch27.json"
+            },
+            {
+              "id": "ch28",
+              "label": "פרק כ״ח",
+              "range": "כ״ח:א׳ – כ״ח:מ״ג",
+              "file": "./data/tetzaveh/ch28.json"
+            },
+            {
+              "id": "ch29",
+              "label": "פרק כ״ט",
+              "range": "כ״ט:א׳ – כ״ט:מ״ו",
+              "file": "./data/tetzaveh/ch29.json"
+            },
+            {
+              "id": "ch30",
+              "label": "פרק ל׳ (א׳–י׳)",
+              "range": "ל׳:א׳ – ל׳:י׳",
+              "file": "./data/tetzaveh/ch30.json"
+            }
           ]
         },
         {
           "id": "ki-tisa",
           "name": "פרשת כי תשא",
           "chapters": [
-            { "id": "ch30", "label": "פרק ל׳ (י״א–ל״ח)", "range": "ל׳:י״א – ל׳:ל״ח", "file": "./data/ki-tisa/ch30.json" },
-            { "id": "ch31", "label": "פרק ל״א", "range": "ל״א:א׳ – ל״א:י״ח", "file": "./data/ki-tisa/ch31.json" },
-            { "id": "ch32", "label": "פרק ל״ב", "range": "ל״ב:א׳ – ל״ב:ל״ה", "file": "./data/ki-tisa/ch32.json" },
-            { "id": "ch33", "label": "פרק ל״ג", "range": "ל״ג:א׳ – ל״ג:כ״ג", "file": "./data/ki-tisa/ch33.json" },
-            { "id": "ch34", "label": "פרק ל״ד", "range": "ל״ד:א׳ – ל״ד:ל״ה", "file": "./data/ki-tisa/ch34.json" }
+            {
+              "id": "ch30",
+              "label": "פרק ל׳ (י״א–ל״ח)",
+              "range": "ל׳:י״א – ל׳:ל״ח",
+              "file": "./data/ki-tisa/ch30.json"
+            },
+            {
+              "id": "ch31",
+              "label": "פרק ל״א",
+              "range": "ל״א:א׳ – ל״א:י״ח",
+              "file": "./data/ki-tisa/ch31.json"
+            },
+            {
+              "id": "ch32",
+              "label": "פרק ל״ב",
+              "range": "ל״ב:א׳ – ל״ב:ל״ה",
+              "file": "./data/ki-tisa/ch32.json"
+            },
+            {
+              "id": "ch33",
+              "label": "פרק ל״ג",
+              "range": "ל״ג:א׳ – ל״ג:כ״ג",
+              "file": "./data/ki-tisa/ch33.json"
+            },
+            {
+              "id": "ch34",
+              "label": "פרק ל״ד",
+              "range": "ל״ד:א׳ – ל״ד:ל״ה",
+              "file": "./data/ki-tisa/ch34.json"
+            }
           ]
         },
         {
           "id": "vayakhel",
           "name": "פרשת ויקהל",
           "chapters": [
-            { "id": "ch35", "label": "פרק ל״ה", "range": "ל״ה:א׳ – ל״ה:ל״ה", "file": "./data/vayakhel/ch35.json" },
-            { "id": "ch36", "label": "פרק ל״ו", "range": "ל״ו:א׳ – ל״ו:ל״ח", "file": "./data/vayakhel/ch36.json" },
-            { "id": "ch37", "label": "פרק ל״ז", "range": "ל״ז:א׳ – ל״ז:כ״ט", "file": "./data/vayakhel/ch37.json" },
-            { "id": "ch38", "label": "פרק ל״ח (א׳–כ׳)", "range": "ל״ח:א׳ – ל״ח:כ׳", "file": "./data/vayakhel/ch38.json" }
+            {
+              "id": "ch35",
+              "label": "פרק ל״ה",
+              "range": "ל״ה:א׳ – ל״ה:ל״ה",
+              "file": "./data/vayakhel/ch35.json"
+            },
+            {
+              "id": "ch36",
+              "label": "פרק ל״ו",
+              "range": "ל״ו:א׳ – ל״ו:ל״ח",
+              "file": "./data/vayakhel/ch36.json"
+            },
+            {
+              "id": "ch37",
+              "label": "פרק ל״ז",
+              "range": "ל״ז:א׳ – ל״ז:כ״ט",
+              "file": "./data/vayakhel/ch37.json"
+            },
+            {
+              "id": "ch38",
+              "label": "פרק ל״ח (א׳–כ׳)",
+              "range": "ל״ח:א׳ – ל״ח:כ׳",
+              "file": "./data/vayakhel/ch38.json"
+            }
           ]
         },
         {
           "id": "pekudei",
           "name": "פרשת פקודי",
           "chapters": [
-            { "id": "ch38", "label": "פרק ל״ח (כ״א–ל״א)", "range": "ל״ח:כ״א – ל״ח:ל״א", "file": "./data/pekudei/ch38.json" },
-            { "id": "ch39", "label": "פרק ל״ט", "range": "ל״ט:א׳ – ל״ט:מ״ג", "file": "./data/pekudei/ch39.json" },
-            { "id": "ch40", "label": "פרק מ׳", "range": "מ׳:א׳ – מ׳:ל״ח", "file": "./data/pekudei/ch40.json" }
+            {
+              "id": "ch38",
+              "label": "פרק ל״ח (כ״א–ל״א)",
+              "range": "ל״ח:כ״א – ל״ח:ל״א",
+              "file": "./data/pekudei/ch38.json"
+            },
+            {
+              "id": "ch39",
+              "label": "פרק ל״ט",
+              "range": "ל״ט:א׳ – ל״ט:מ״ג",
+              "file": "./data/pekudei/ch39.json"
+            },
+            {
+              "id": "ch40",
+              "label": "פרק מ׳",
+              "range": "מ׳:א׳ – מ׳:ל״ח",
+              "file": "./data/pekudei/ch40.json"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vayikra",
+      "name": "ויקרא",
+      "parshiot": [
+        {
+          "id": "vayikra",
+          "name": "ויקרא",
+          "chapters": [
+            {
+              "id": "ch1",
+              "label": "פרק א׳",
+              "file": "./data/vayikra/ch1.json"
+            },
+            {
+              "id": "ch2",
+              "label": "פרק ב׳",
+              "file": "./data/vayikra/ch2.json"
+            },
+            {
+              "id": "ch3",
+              "label": "פרק ג׳",
+              "file": "./data/vayikra/ch3.json"
+            },
+            {
+              "id": "ch4",
+              "label": "פרק ד׳",
+              "file": "./data/vayikra/ch4.json"
+            },
+            {
+              "id": "ch5",
+              "label": "פרק ה׳",
+              "file": "./data/vayikra/ch5.json"
+            }
+          ]
+        },
+        {
+          "id": "tzav",
+          "name": "צו",
+          "chapters": [
+            {
+              "id": "ch6",
+              "label": "פרק ו׳",
+              "file": "./data/tzav/ch6.json"
+            },
+            {
+              "id": "ch7",
+              "label": "פרק ז׳",
+              "file": "./data/tzav/ch7.json"
+            },
+            {
+              "id": "ch8",
+              "label": "פרק ח׳",
+              "file": "./data/tzav/ch8.json"
+            }
+          ]
+        },
+        {
+          "id": "shemini",
+          "name": "שמיני",
+          "chapters": [
+            {
+              "id": "ch9",
+              "label": "פרק ט׳",
+              "file": "./data/shemini/ch9.json"
+            },
+            {
+              "id": "ch10",
+              "label": "פרק י׳",
+              "file": "./data/shemini/ch10.json"
+            },
+            {
+              "id": "ch11",
+              "label": "פרק י״א",
+              "file": "./data/shemini/ch11.json"
+            }
+          ]
+        },
+        {
+          "id": "tazria",
+          "name": "תזריע",
+          "chapters": [
+            {
+              "id": "ch12",
+              "label": "פרק י״ב",
+              "file": "./data/tazria/ch12.json"
+            },
+            {
+              "id": "ch13",
+              "label": "פרק י״ג",
+              "file": "./data/tazria/ch13.json"
+            }
+          ]
+        },
+        {
+          "id": "metzora",
+          "name": "מצורע",
+          "chapters": [
+            {
+              "id": "ch14",
+              "label": "פרק י״ד",
+              "file": "./data/metzora/ch14.json"
+            },
+            {
+              "id": "ch15",
+              "label": "פרק ט״ו",
+              "file": "./data/metzora/ch15.json"
+            }
+          ]
+        },
+        {
+          "id": "acharei-mot",
+          "name": "אחרי מות",
+          "chapters": [
+            {
+              "id": "ch16",
+              "label": "פרק ט״ז",
+              "file": "./data/acharei-mot/ch16.json"
+            },
+            {
+              "id": "ch17",
+              "label": "פרק י״ז",
+              "file": "./data/acharei-mot/ch17.json"
+            },
+            {
+              "id": "ch18",
+              "label": "פרק י״ח",
+              "file": "./data/acharei-mot/ch18.json"
+            }
+          ]
+        },
+        {
+          "id": "kedoshim",
+          "name": "קדושים",
+          "chapters": [
+            {
+              "id": "ch19",
+              "label": "פרק י״ט",
+              "file": "./data/kedoshim/ch19.json"
+            },
+            {
+              "id": "ch20",
+              "label": "פרק כ׳",
+              "file": "./data/kedoshim/ch20.json"
+            }
+          ]
+        },
+        {
+          "id": "emor",
+          "name": "אמור",
+          "chapters": [
+            {
+              "id": "ch21",
+              "label": "פרק כ״א",
+              "file": "./data/emor/ch21.json"
+            },
+            {
+              "id": "ch22",
+              "label": "פרק כ״ב",
+              "file": "./data/emor/ch22.json"
+            },
+            {
+              "id": "ch23",
+              "label": "פרק כ״ג",
+              "file": "./data/emor/ch23.json"
+            },
+            {
+              "id": "ch24",
+              "label": "פרק כ״ד",
+              "file": "./data/emor/ch24.json"
+            }
+          ]
+        },
+        {
+          "id": "behar",
+          "name": "בהר",
+          "chapters": [
+            {
+              "id": "ch25",
+              "label": "פרק כ״ה",
+              "file": "./data/behar/ch25.json"
+            },
+            {
+              "id": "ch26",
+              "label": "פרק כ״ו",
+              "file": "./data/behar/ch26.json"
+            }
+          ]
+        },
+        {
+          "id": "bechukotai",
+          "name": "בחוקותי",
+          "chapters": [
+            {
+              "id": "ch26",
+              "label": "פרק כ״ו",
+              "file": "./data/bechukotai/ch26.json"
+            },
+            {
+              "id": "ch27",
+              "label": "פרק כ״ז",
+              "file": "./data/bechukotai/ch27.json"
+            }
           ]
         }
       ]
