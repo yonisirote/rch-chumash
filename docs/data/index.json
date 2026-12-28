@@ -955,6 +955,272 @@
           ]
         }
       ]
+    },
+    {
+      "id": "bamidbar",
+      "name": "במדבר",
+      "parshiot": [
+        {
+          "id": "bamidbar",
+          "name": "במדבר",
+          "chapters": [
+            {
+              "id": "ch1",
+              "label": "פרק א׳",
+              "file": "./data/bamidbar/ch1.json"
+            },
+            {
+              "id": "ch2",
+              "label": "פרק ב׳",
+              "file": "./data/bamidbar/ch2.json"
+            },
+            {
+              "id": "ch3",
+              "label": "פרק ג׳",
+              "file": "./data/bamidbar/ch3.json"
+            },
+            {
+              "id": "ch4",
+              "label": "פרק ד׳",
+              "file": "./data/bamidbar/ch4.json"
+            }
+          ]
+        },
+        {
+          "id": "naso",
+          "name": "נשא",
+          "chapters": [
+            {
+              "id": "ch4",
+              "label": "פרק ד׳",
+              "file": "./data/naso/ch4.json"
+            },
+            {
+              "id": "ch5",
+              "label": "פרק ה׳",
+              "file": "./data/naso/ch5.json"
+            },
+            {
+              "id": "ch6",
+              "label": "פרק ו׳",
+              "file": "./data/naso/ch6.json"
+            },
+            {
+              "id": "ch7",
+              "label": "פרק ז׳",
+              "file": "./data/naso/ch7.json"
+            }
+          ]
+        },
+        {
+          "id": "behaalotcha",
+          "name": "בהעלותך",
+          "chapters": [
+            {
+              "id": "ch8",
+              "label": "פרק ח׳",
+              "file": "./data/behaalotcha/ch8.json"
+            },
+            {
+              "id": "ch9",
+              "label": "פרק ט׳",
+              "file": "./data/behaalotcha/ch9.json"
+            },
+            {
+              "id": "ch10",
+              "label": "פרק י׳",
+              "file": "./data/behaalotcha/ch10.json"
+            },
+            {
+              "id": "ch11",
+              "label": "פרק י״א",
+              "file": "./data/behaalotcha/ch11.json"
+            },
+            {
+              "id": "ch12",
+              "label": "פרק י״ב",
+              "file": "./data/behaalotcha/ch12.json"
+            }
+          ]
+        },
+        {
+          "id": "shelach",
+          "name": "שלח",
+          "chapters": [
+            {
+              "id": "ch13",
+              "label": "פרק י״ג",
+              "file": "./data/shelach/ch13.json"
+            },
+            {
+              "id": "ch14",
+              "label": "פרק י״ד",
+              "file": "./data/shelach/ch14.json"
+            },
+            {
+              "id": "ch15",
+              "label": "פרק ט״ו",
+              "file": "./data/shelach/ch15.json"
+            }
+          ]
+        },
+        {
+          "id": "korach",
+          "name": "קרח",
+          "chapters": [
+            {
+              "id": "ch16",
+              "label": "פרק ט״ז",
+              "file": "./data/korach/ch16.json"
+            },
+            {
+              "id": "ch17",
+              "label": "פרק י״ז",
+              "file": "./data/korach/ch17.json"
+            },
+            {
+              "id": "ch18",
+              "label": "פרק י״ח",
+              "file": "./data/korach/ch18.json"
+            }
+          ]
+        },
+        {
+          "id": "chukat",
+          "name": "חקת",
+          "chapters": [
+            {
+              "id": "ch19",
+              "label": "פרק י״ט",
+              "file": "./data/chukat/ch19.json"
+            },
+            {
+              "id": "ch20",
+              "label": "פרק כ׳",
+              "file": "./data/chukat/ch20.json"
+            },
+            {
+              "id": "ch21",
+              "label": "פרק כ״א",
+              "file": "./data/chukat/ch21.json"
+            },
+            {
+              "id": "ch22",
+              "label": "פרק כ״ב",
+              "file": "./data/chukat/ch22.json"
+            }
+          ]
+        },
+        {
+          "id": "balak",
+          "name": "בלק",
+          "chapters": [
+            {
+              "id": "ch22",
+              "label": "פרק כ״ב",
+              "file": "./data/balak/ch22.json"
+            },
+            {
+              "id": "ch23",
+              "label": "פרק כ״ג",
+              "file": "./data/balak/ch23.json"
+            },
+            {
+              "id": "ch24",
+              "label": "פרק כ״ד",
+              "file": "./data/balak/ch24.json"
+            },
+            {
+              "id": "ch25",
+              "label": "פרק כ״ה",
+              "file": "./data/balak/ch25.json"
+            }
+          ]
+        },
+        {
+          "id": "pinchas",
+          "name": "פינחס",
+          "chapters": [
+            {
+              "id": "ch25",
+              "label": "פרק כ״ה",
+              "file": "./data/pinchas/ch25.json"
+            },
+            {
+              "id": "ch26",
+              "label": "פרק כ״ו",
+              "file": "./data/pinchas/ch26.json"
+            },
+            {
+              "id": "ch27",
+              "label": "פרק כ״ז",
+              "file": "./data/pinchas/ch27.json"
+            },
+            {
+              "id": "ch28",
+              "label": "פרק כ״ח",
+              "file": "./data/pinchas/ch28.json"
+            },
+            {
+              "id": "ch29",
+              "label": "פרק כ״ט",
+              "file": "./data/pinchas/ch29.json"
+            },
+            {
+              "id": "ch30",
+              "label": "פרק ל׳",
+              "file": "./data/pinchas/ch30.json"
+            }
+          ]
+        },
+        {
+          "id": "matot",
+          "name": "מטות",
+          "chapters": [
+            {
+              "id": "ch30",
+              "label": "פרק ל׳",
+              "file": "./data/matot/ch30.json"
+            },
+            {
+              "id": "ch31",
+              "label": "פרק ל״א",
+              "file": "./data/matot/ch31.json"
+            },
+            {
+              "id": "ch32",
+              "label": "פרק ל״ב",
+              "file": "./data/matot/ch32.json"
+            }
+          ]
+        },
+        {
+          "id": "masei",
+          "name": "מסעי",
+          "chapters": [
+            {
+              "id": "ch33",
+              "label": "פרק ל״ג",
+              "file": "./data/masei/ch33.json"
+            },
+            {
+              "id": "ch34",
+              "label": "פרק ל״ד",
+              "file": "./data/masei/ch34.json"
+            },
+            {
+              "id": "ch35",
+              "label": "פרק ל״ה",
+              "file": "./data/masei/ch35.json"
+            },
+            {
+              "id": "ch36",
+              "label": "פרק ל״ו",
+              "file": "./data/masei/ch36.json"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
