@@ -48,33 +48,6 @@ body {
   letter-spacing: -0.01em;
 }
 
-.tabs {
-  display: flex;
-  gap: 1.25rem;
-}
-
-.tab {
-  border: none;
-  background: none;
-  padding: 0.25rem 0;
-  font-family: var(--font-sans);
-  font-size: 0.92rem;
-  color: var(--muted);
-  cursor: pointer;
-  border-bottom: 2px solid transparent;
-  transition: color 0.15s, border-color 0.15s;
-}
-
-.tab:hover {
-  color: var(--text);
-}
-
-.tab.active {
-  color: var(--text);
-  font-weight: 500;
-  border-bottom-color: var(--text);
-}
-
 /* Main page */
 .page {
   max-width: 760px;
@@ -174,14 +147,6 @@ body {
   color: var(--text);
   font-weight: 700;
   border-bottom-color: var(--text);
-}
-
-.tab-view {
-  display: none;
-}
-
-.tab-view.active {
-  display: block;
 }
 
 .chapter-heading {
@@ -286,45 +251,6 @@ body {
 
 .essay-ref-link:hover {
   text-decoration: underline;
-}
-
-/* Nimukei Rashi entries */
-.nr-entry {
-  padding-bottom: 0.45rem;
-}
-
-.rashi-box {
-  font-size: 1.02rem;
-  line-height: 1.75;
-  color: var(--muted);
-  background: rgba(229, 222, 201, 0.35);
-  border-right: 2px solid var(--border);
-  padding: 0.5rem 0.85rem;
-  margin-bottom: 0.5rem;
-  border-radius: 3px;
-}
-
-.rashi-label {
-  font-weight: 700;
-  color: var(--text);
-}
-
-.nr-num {
-  font-weight: 700;
-  color: var(--muted);
-  margin-left: 0.35rem;
-}
-
-.nr-text {
-  white-space: pre-line;
-}
-
-.nr-loc {
-  display: block;
-  margin-top: 0.2rem;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  color: var(--muted);
 }
 
 /* Back-of-chapter references / essays */

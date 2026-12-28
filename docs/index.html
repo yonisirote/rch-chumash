@@ -13,10 +13,6 @@
   <header class="header">
     <div class="header-inner">
       <div class="site-title">חומש הרח״ה</div>
-      <nav class="tabs" role="tablist">
-        <button class="tab active" data-tab="chumash" role="tab" aria-selected="true">חומש</button>
-        <button class="tab" data-tab="nimukei" role="tab" aria-selected="false">נימוקי רש״י</button>
-      </nav>
     </div>
   </header>
 
@@ -27,8 +23,7 @@
       <nav class="chapter-nav" id="chapterNav" aria-label="בחירת פרק"></nav>
     </div>
 
-    <!-- TAB 1: CHUMASH (PESHAT) -->
-    <section id="tab-chumash" class="tab-view active">
+    <section id="chumashView" class="chumash-view">
       <h1 class="chapter-heading" id="chumashHeading"></h1>
       <div id="peshatContainer"></div>
 
@@ -36,12 +31,6 @@
         <h2 class="essays-heading">הרחבות ומאמרים</h2>
         <ol class="essays-list" id="essaysList"></ol>
       </section>
-    </section>
-
-    <!-- TAB 2: FULL NIMUKEI RASHI -->
-    <section id="tab-nimukei" class="tab-view">
-      <h1 class="chapter-heading" id="nimukeiHeading"></h1>
-      <div id="nimukeiContainer"></div>
     </section>
 
     <nav class="pager" id="pager"></nav>

@@ -18,21 +18,6 @@ function esc(str) {
     .replace(/"/g, '&quot;');
 }
 
-// Tabs
-document.querySelectorAll('.tab').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const target = btn.dataset.tab;
-    document.querySelectorAll('.tab').forEach((b) => {
-      b.classList.toggle('active', b === btn);
-      b.setAttribute('aria-selected', String(b === btn));
-    });
-    document.querySelectorAll('.tab-view').forEach((view) => {
-      view.classList.toggle('active', view.id === `tab-${target}`);
-    });
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  });
-});
-
 // Original text drawer
 function openSource(sourceId) {
   const src = chapterData?.sources?.[sourceId];
@@ -199,39 +184,6 @@ function renderPeshat(data) {
   });
 }
 
-function renderNimukeiRashi(data) {
-  document.getElementById('nimukeiHeading').textContent = `נימוקי רש״י · ${data.book} ${data.chapter}`;
-  const container = document.getElementById('nimukeiContainer');
-  container.innerHTML = '';
-
-  if (!data.nimukeiRashi || data.nimukeiRashi.length === 0) {
-    container.innerHTML = '<p style="color:var(--muted)">אין הערות בנימוקי רש״י על פרק זה.</p>';
-    return;
-  }
-
-  for (const v of data.nimukeiRashi) {
-    const article = document.createElement('article');
-    article.className = 'verse';
-
-    let html = `<p class="verse-line"><span class="verse-num">${esc(v.ref)}</span>${esc(v.hebrew)}</p><div class="comments">`;
-    for (const e of v.entries) {
-      const rashiHtml = e.rashi
-        ? `<div class="rashi-box"><span class="rashi-label">רש״י: </span>${esc(e.rashi)}</div>`
-        : '';
-      html += `
-        <div class="comment nr-entry">
-          ${rashiHtml}
-          <p class="nr-text"><span class="nr-num">${esc(e.num)})</span><span class="dibbur">${esc(e.dibbur)}. </span>${esc(e.text)}</p>
-          <span class="nr-loc">${esc(e.location)}</span>
-        </div>
-      `;
-    }
-    html += '</div>';
-    article.innerHTML = html;
-    container.appendChild(article);
-  }
-}
-
 async function loadChapter(bookIdx, parshaIdx, chapterIdx, updateHash = true) {
   currentBookIdx = bookIdx;
   currentParshaIdx = parshaIdx;
@@ -244,7 +196,6 @@ async function loadChapter(bookIdx, parshaIdx, chapterIdx, updateHash = true) {
   closeDrawer();
   renderNav();
   renderPeshat(chapterData);
-  renderNimukeiRashi(chapterData);
   if (updateHash) history.replaceState(null, '', `#${book.id}/${parsha.id}/${ch.id}`);
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
