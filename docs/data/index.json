@@ -1221,6 +1221,278 @@
           ]
         }
       ]
+    },
+    {
+      "id": "devarim",
+      "name": "דברים",
+      "parshiot": [
+        {
+          "id": "devarim",
+          "name": "דברים",
+          "chapters": [
+            {
+              "id": "ch1",
+              "label": "פרק א׳",
+              "file": "./data/devarim/ch1.json"
+            },
+            {
+              "id": "ch2",
+              "label": "פרק ב׳",
+              "file": "./data/devarim/ch2.json"
+            },
+            {
+              "id": "ch3",
+              "label": "פרק ג׳",
+              "file": "./data/devarim/ch3.json"
+            }
+          ]
+        },
+        {
+          "id": "vaetchanan",
+          "name": "ואתחנן",
+          "chapters": [
+            {
+              "id": "ch3",
+              "label": "פרק ג׳",
+              "file": "./data/vaetchanan/ch3.json"
+            },
+            {
+              "id": "ch4",
+              "label": "פרק ד׳",
+              "file": "./data/vaetchanan/ch4.json"
+            },
+            {
+              "id": "ch5",
+              "label": "פרק ה׳",
+              "file": "./data/vaetchanan/ch5.json"
+            },
+            {
+              "id": "ch6",
+              "label": "פרק ו׳",
+              "file": "./data/vaetchanan/ch6.json"
+            },
+            {
+              "id": "ch7",
+              "label": "פרק ז׳",
+              "file": "./data/vaetchanan/ch7.json"
+            }
+          ]
+        },
+        {
+          "id": "eikev",
+          "name": "עקב",
+          "chapters": [
+            {
+              "id": "ch7",
+              "label": "פרק ז׳",
+              "file": "./data/eikev/ch7.json"
+            },
+            {
+              "id": "ch8",
+              "label": "פרק ח׳",
+              "file": "./data/eikev/ch8.json"
+            },
+            {
+              "id": "ch9",
+              "label": "פרק ט׳",
+              "file": "./data/eikev/ch9.json"
+            },
+            {
+              "id": "ch10",
+              "label": "פרק י׳",
+              "file": "./data/eikev/ch10.json"
+            },
+            {
+              "id": "ch11",
+              "label": "פרק י״א",
+              "file": "./data/eikev/ch11.json"
+            }
+          ]
+        },
+        {
+          "id": "reeh",
+          "name": "ראה",
+          "chapters": [
+            {
+              "id": "ch11",
+              "label": "פרק י״א",
+              "file": "./data/reeh/ch11.json"
+            },
+            {
+              "id": "ch12",
+              "label": "פרק י״ב",
+              "file": "./data/reeh/ch12.json"
+            },
+            {
+              "id": "ch13",
+              "label": "פרק י״ג",
+              "file": "./data/reeh/ch13.json"
+            },
+            {
+              "id": "ch14",
+              "label": "פרק י״ד",
+              "file": "./data/reeh/ch14.json"
+            },
+            {
+              "id": "ch15",
+              "label": "פרק ט״ו",
+              "file": "./data/reeh/ch15.json"
+            },
+            {
+              "id": "ch16",
+              "label": "פרק ט״ז",
+              "file": "./data/reeh/ch16.json"
+            }
+          ]
+        },
+        {
+          "id": "shoftim",
+          "name": "שופטים",
+          "chapters": [
+            {
+              "id": "ch16",
+              "label": "פרק ט״ז",
+              "file": "./data/shoftim/ch16.json"
+            },
+            {
+              "id": "ch17",
+              "label": "פרק י״ז",
+              "file": "./data/shoftim/ch17.json"
+            },
+            {
+              "id": "ch18",
+              "label": "פרק י״ח",
+              "file": "./data/shoftim/ch18.json"
+            },
+            {
+              "id": "ch19",
+              "label": "פרק י״ט",
+              "file": "./data/shoftim/ch19.json"
+            },
+            {
+              "id": "ch20",
+              "label": "פרק כ׳",
+              "file": "./data/shoftim/ch20.json"
+            },
+            {
+              "id": "ch21",
+              "label": "פרק כ״א",
+              "file": "./data/shoftim/ch21.json"
+            }
+          ]
+        },
+        {
+          "id": "ki-tetzei",
+          "name": "כי תצא",
+          "chapters": [
+            {
+              "id": "ch21",
+              "label": "פרק כ״א",
+              "file": "./data/ki-tetzei/ch21.json"
+            },
+            {
+              "id": "ch22",
+              "label": "פרק כ״ב",
+              "file": "./data/ki-tetzei/ch22.json"
+            },
+            {
+              "id": "ch23",
+              "label": "פרק כ״ג",
+              "file": "./data/ki-tetzei/ch23.json"
+            },
+            {
+              "id": "ch24",
+              "label": "פרק כ״ד",
+              "file": "./data/ki-tetzei/ch24.json"
+            },
+            {
+              "id": "ch25",
+              "label": "פרק כ״ה",
+              "file": "./data/ki-tetzei/ch25.json"
+            }
+          ]
+        },
+        {
+          "id": "ki-tavo",
+          "name": "כי תבוא",
+          "chapters": [
+            {
+              "id": "ch26",
+              "label": "פרק כ״ו",
+              "file": "./data/ki-tavo/ch26.json"
+            },
+            {
+              "id": "ch27",
+              "label": "פרק כ״ז",
+              "file": "./data/ki-tavo/ch27.json"
+            },
+            {
+              "id": "ch28",
+              "label": "פרק כ״ח",
+              "file": "./data/ki-tavo/ch28.json"
+            },
+            {
+              "id": "ch29",
+              "label": "פרק כ״ט",
+              "file": "./data/ki-tavo/ch29.json"
+            }
+          ]
+        },
+        {
+          "id": "nitzavim",
+          "name": "נצבים",
+          "chapters": [
+            {
+              "id": "ch29",
+              "label": "פרק כ״ט",
+              "file": "./data/nitzavim/ch29.json"
+            },
+            {
+              "id": "ch30",
+              "label": "פרק ל׳",
+              "file": "./data/nitzavim/ch30.json"
+            }
+          ]
+        },
+        {
+          "id": "vayeilech",
+          "name": "וילך",
+          "chapters": [
+            {
+              "id": "ch31",
+              "label": "פרק ל״א",
+              "file": "./data/vayeilech/ch31.json"
+            }
+          ]
+        },
+        {
+          "id": "haazinu",
+          "name": "האזינו",
+          "chapters": [
+            {
+              "id": "ch32",
+              "label": "פרק ל״ב",
+              "file": "./data/haazinu/ch32.json"
+            }
+          ]
+        },
+        {
+          "id": "vezot-haberachah",
+          "name": "וזאת הברכה",
+          "chapters": [
+            {
+              "id": "ch33",
+              "label": "פרק ל״ג",
+              "file": "./data/vezot-haberachah/ch33.json"
+            },
+            {
+              "id": "ch34",
+              "label": "פרק ל״ד",
+              "file": "./data/vezot-haberachah/ch34.json"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
