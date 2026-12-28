@@ -1,3 +1,19 @@
+@font-face {
+  font-family: 'Shofar';
+  src: url('./fonts/ShofarRegular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Shofar';
+  src: url('./fonts/ShofarDemiBold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #faf7f0;
   --surface: #fffdf8;
@@ -6,6 +22,7 @@
   --border: #e5dec9;
   --accent: #2c4364;
   --link: #7d3238;
+  --font-torah: 'Shofar', 'Frank Ruhl Libre', 'David Libre', serif;
   --font-serif: 'Frank Ruhl Libre', 'David Libre', 'Times New Roman', serif;
   --font-sans: 'Heebo', system-ui, sans-serif;
 }
@@ -167,12 +184,14 @@ body {
 }
 
 .verse-line {
-  font-size: 1.52rem;
-  line-height: 1.8;
+  font-family: var(--font-torah);
+  font-size: 1.56rem;
+  line-height: 1.82;
   margin: 0;
 }
 
 .verse-num {
+  font-family: var(--font-serif);
   font-size: 0.88rem;
   color: var(--muted);
   margin-left: 0.45rem;
