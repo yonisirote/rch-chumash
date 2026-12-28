@@ -1,4 +1,5 @@
-let parshiot = [];
+let books = [];
+let currentBookIdx = 0;
 let currentParshaIdx = 0;
 let currentChapterIdx = 0;
 let chapterData = null;
@@ -57,13 +58,31 @@ document.addEventListener('keydown', (e) => {
 });
 
 function renderNav() {
+  const bookNav = document.getElementById('bookNav');
+  if (bookNav) {
+    bookNav.innerHTML = '';
+    if (books.length > 1) {
+      bookNav.classList.remove('hidden');
+      books.forEach((b, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `book-btn${idx === currentBookIdx ? ' active' : ''}`;
+        btn.textContent = b.name;
+        btn.addEventListener('click', () => loadChapter(idx, 0, 0));
+        bookNav.appendChild(btn);
+      });
+    } else {
+      bookNav.classList.add('hidden');
+    }
+  }
+
+  const parshiot = books[currentBookIdx].parshiot;
   const parshaNav = document.getElementById('parshaNav');
   parshaNav.innerHTML = '';
   parshiot.forEach((p, idx) => {
     const btn = document.createElement('button');
     btn.className = `parsha-btn${idx === currentParshaIdx ? ' active' : ''}`;
     btn.textContent = p.name;
-    btn.addEventListener('click', () => loadChapter(idx, 0));
+    btn.addEventListener('click', () => loadChapter(currentBookIdx, idx, 0));
     parshaNav.appendChild(btn);
   });
 
@@ -74,26 +93,34 @@ function renderNav() {
     const btn = document.createElement('button');
     btn.className = `chapter-btn${idx === currentChapterIdx ? ' active' : ''}`;
     btn.textContent = ch.label;
-    btn.addEventListener('click', () => loadChapter(currentParshaIdx, idx));
+    btn.addEventListener('click', () => loadChapter(currentBookIdx, currentParshaIdx, idx));
     chapterNav.appendChild(btn);
   });
 
-  // Flat prev/next across parshiot
+  // Flat prev/next across all books and parshiot
   const flat = [];
-  parshiot.forEach((p, pi) => {
-    p.chapters.forEach((c, ci) => flat.push({ pi, ci, label: `${p.name} · ${c.label}`, short: c.label }));
+  books.forEach((b, bi) => {
+    b.parshiot.forEach((p, pi) => {
+      p.chapters.forEach((c, ci) =>
+        flat.push({ bi, pi, ci, label: `${p.name} · ${c.label}`, short: c.label })
+      );
+    });
   });
-  const flatIdx = flat.findIndex((f) => f.pi === currentParshaIdx && f.ci === currentChapterIdx);
+  const flatIdx = flat.findIndex(
+    (f) => f.bi === currentBookIdx && f.pi === currentParshaIdx && f.ci === currentChapterIdx
+  );
   const prev = flatIdx > 0 ? flat[flatIdx - 1] : null;
   const next = flatIdx < flat.length - 1 ? flat[flatIdx + 1] : null;
 
   const pager = document.getElementById('pager');
+  const prevSameParsha = prev && prev.bi === currentBookIdx && prev.pi === currentParshaIdx;
+  const nextSameParsha = next && next.bi === currentBookIdx && next.pi === currentParshaIdx;
   pager.innerHTML = `
-    <div>${prev ? `<button class="pager-btn" id="prevChBtn">→ ${esc(prev.pi === currentParshaIdx ? prev.short : prev.label)}</button>` : ''}</div>
-    <div>${next ? `<button class="pager-btn" id="nextChBtn">${esc(next.pi === currentParshaIdx ? next.short : next.label)} ←</button>` : ''}</div>
+    <div>${prev ? `<button class="pager-btn" id="prevChBtn">→ ${esc(prevSameParsha ? prev.short : prev.label)}</button>` : ''}</div>
+    <div>${next ? `<button class="pager-btn" id="nextChBtn">${esc(nextSameParsha ? next.short : next.label)} ←</button>` : ''}</div>
   `;
-  if (prev) document.getElementById('prevChBtn').addEventListener('click', () => loadChapter(prev.pi, prev.ci));
-  if (next) document.getElementById('nextChBtn').addEventListener('click', () => loadChapter(next.pi, next.ci));
+  if (prev) document.getElementById('prevChBtn').addEventListener('click', () => loadChapter(prev.bi, prev.pi, prev.ci));
+  if (next) document.getElementById('nextChBtn').addEventListener('click', () => loadChapter(next.bi, next.pi, next.ci));
 }
 
 function renderPeshat(data) {
@@ -205,10 +232,12 @@ function renderNimukeiRashi(data) {
   }
 }
 
-async function loadChapter(parshaIdx, chapterIdx, updateHash = true) {
+async function loadChapter(bookIdx, parshaIdx, chapterIdx, updateHash = true) {
+  currentBookIdx = bookIdx;
   currentParshaIdx = parshaIdx;
   currentChapterIdx = chapterIdx;
-  const parsha = parshiot[parshaIdx];
+  const book = books[bookIdx];
+  const parsha = book.parshiot[parshaIdx];
   const ch = parsha.chapters[chapterIdx];
   const res = await fetch(ch.file);
   chapterData = await res.json();
@@ -216,32 +245,50 @@ async function loadChapter(parshaIdx, chapterIdx, updateHash = true) {
   renderNav();
   renderPeshat(chapterData);
   renderNimukeiRashi(chapterData);
-  if (updateHash) history.replaceState(null, '', `#${parsha.id}/${ch.id}`);
+  if (updateHash) history.replaceState(null, '', `#${book.id}/${parsha.id}/${ch.id}`);
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 async function init() {
   const res = await fetch('./data/index.json');
   const idx = await res.json();
-  parshiot = idx.books[0].parshiot;
+  books = idx.books;
 
   const rawHash = location.hash.replace('#', '');
+  let bi = 0;
   let pi = 0;
   let ci = 0;
-  if (rawHash.includes('/')) {
-    const [pid, cid] = rawHash.split('/');
-    const foundP = parshiot.findIndex((p) => p.id === pid);
-    if (foundP >= 0) {
-      pi = foundP;
-      const foundC = parshiot[pi].chapters.findIndex((c) => c.id === cid);
-      if (foundC >= 0) ci = foundC;
+  const parts = rawHash.split('/').filter(Boolean);
+  if (parts.length === 3) {
+    const [bid, pid, cid] = parts;
+    const foundB = books.findIndex((b) => b.id === bid);
+    if (foundB >= 0) {
+      bi = foundB;
+      const foundP = books[bi].parshiot.findIndex((p) => p.id === pid);
+      if (foundP >= 0) {
+        pi = foundP;
+        const foundC = books[bi].parshiot[pi].chapters.findIndex((c) => c.id === cid);
+        if (foundC >= 0) ci = foundC;
+      }
     }
-  } else if (rawHash) {
-    const foundC = parshiot[0].chapters.findIndex((c) => c.id === rawHash);
+  } else if (parts.length === 2) {
+    const [pid, cid] = parts;
+    for (let b = 0; b < books.length; b++) {
+      const foundP = books[b].parshiot.findIndex((p) => p.id === pid);
+      if (foundP >= 0) {
+        bi = b;
+        pi = foundP;
+        const foundC = books[b].parshiot[pi].chapters.findIndex((c) => c.id === cid);
+        if (foundC >= 0) ci = foundC;
+        break;
+      }
+    }
+  } else if (parts.length === 1) {
+    const foundC = books[0].parshiot[0].chapters.findIndex((c) => c.id === parts[0]);
     if (foundC >= 0) ci = foundC;
   }
 
-  await loadChapter(pi, ci, false);
+  await loadChapter(bi, pi, ci, false);
 }
 
 init();
