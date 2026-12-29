@@ -25,15 +25,18 @@ function openSource(sourceId) {
   drawerBook.textContent = src.book;
   drawerLocation.textContent = src.location;
   drawerBody.textContent = src.text;
+  drawerBody.scrollTop = 0;
   drawer.classList.remove('hidden');
   drawer.setAttribute('aria-hidden', 'false');
   backdrop.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
 }
 
 function closeDrawer() {
   drawer.classList.add('hidden');
   drawer.setAttribute('aria-hidden', 'true');
   backdrop.classList.add('hidden');
+  document.body.style.overflow = '';
 }
 
 document.getElementById('drawerClose').addEventListener('click', closeDrawer);
@@ -109,7 +112,9 @@ function renderNav() {
 }
 
 function renderPeshat(data) {
-  document.getElementById('chumashHeading').textContent = `${data.book} · ${data.chapter}`;
+  const heading = `${data.book} · ${data.chapter}`;
+  document.getElementById('chumashHeading').textContent = heading;
+  document.title = `${heading} — חומש הרח״ה`;
   const container = document.getElementById('peshatContainer');
   container.innerHTML = '';
 
@@ -196,20 +201,18 @@ async function loadChapter(bookIdx, parshaIdx, chapterIdx, updateHash = true) {
   closeDrawer();
   renderNav();
   renderPeshat(chapterData);
-  if (updateHash) history.replaceState(null, '', `#${book.id}/${parsha.id}/${ch.id}`);
+  const targetHash = `#${book.id}/${parsha.id}/${ch.id}`;
+  if (updateHash && location.hash !== targetHash) {
+    history.pushState(null, '', targetHash);
+  }
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-async function init() {
-  const res = await fetch('./data/index.json');
-  const idx = await res.json();
-  books = idx.books;
-
-  const rawHash = location.hash.replace('#', '');
+function resolveHash(rawHash) {
   let bi = 0;
   let pi = 0;
   let ci = 0;
-  const parts = rawHash.split('/').filter(Boolean);
+  const parts = rawHash.replace('#', '').split('/').filter(Boolean);
   if (parts.length === 3) {
     const [bid, pid, cid] = parts;
     const foundB = books.findIndex((b) => b.id === bid);
@@ -238,8 +241,23 @@ async function init() {
     const foundC = books[0].parshiot[0].chapters.findIndex((c) => c.id === parts[0]);
     if (foundC >= 0) ci = foundC;
   }
+  return [bi, pi, ci];
+}
 
+async function init() {
+  const res = await fetch('./data/index.json');
+  const idx = await res.json();
+  books = idx.books;
+
+  const [bi, pi, ci] = resolveHash(location.hash);
   await loadChapter(bi, pi, ci, false);
+
+  window.addEventListener('hashchange', () => {
+    const [nb, np, nc] = resolveHash(location.hash);
+    if (nb !== currentBookIdx || np !== currentParshaIdx || nc !== currentChapterIdx) {
+      loadChapter(nb, np, nc, false);
+    }
+  });
 }
 
 init();
