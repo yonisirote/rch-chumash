@@ -110,60 +110,32 @@ body {
   border-bottom-color: var(--text);
 }
 
-.parsha-nav {
+.picker {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.9rem;
+  gap: 0.6rem;
 }
 
-.parsha-btn {
-  border: none;
-  background: none;
-  padding: 0.15rem 0;
-  font-family: var(--font-sans);
-  font-size: 0.86rem;
-  color: var(--muted);
-  cursor: pointer;
-  border-bottom: 1.5px solid transparent;
-  transition: color 0.15s, border-color 0.15s;
-}
-
-.parsha-btn:hover {
-  color: var(--text);
-}
-
-.parsha-btn.active {
-  color: var(--text);
-  font-weight: 500;
-  border-bottom-color: var(--text);
-}
-
-.chapter-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.9rem;
-}
-
-.chapter-btn {
-  border: none;
-  background: none;
-  padding: 0.15rem 0;
+.picker-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236c6257' stroke-width='1.5'/%3E%3C/svg%3E")
+    no-repeat left 0.7rem center;
+  padding: 0.4rem 0.9rem 0.4rem 2rem;
   font-family: var(--font-serif);
-  font-size: 1rem;
-  color: var(--muted);
+  font-size: 1.05rem;
+  color: var(--text);
   cursor: pointer;
-  border-bottom: 1.5px solid transparent;
-  transition: color 0.15s, border-color 0.15s;
+  max-width: 100%;
 }
 
-.chapter-btn:hover {
-  color: var(--text);
-}
-
-.chapter-btn.active {
-  color: var(--text);
-  font-weight: 700;
-  border-bottom-color: var(--text);
+.picker-select:hover,
+.picker-select:focus-visible {
+  border-color: var(--accent);
+  outline: none;
 }
 
 .chapter-heading {
@@ -172,6 +144,20 @@ body {
   margin: 0 0 2rem;
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--border);
+}
+
+/* Aliyot (inline marker before the verse number) */
+.aliyah-mark {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.05rem 0.4rem;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+  white-space: nowrap;
 }
 
 /* Verse block */
@@ -184,18 +170,38 @@ body {
 }
 
 .verse-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
   font-family: var(--font-torah);
   font-size: 1.56rem;
   line-height: 1.82;
   margin: 0;
 }
 
+/* Verse number sits in its own column so wrapped lines align with the text */
 .verse-num {
+  flex: 0 0 2.2rem;
   font-family: var(--font-serif);
   font-size: 0.88rem;
   color: var(--muted);
-  margin-left: 0.45rem;
   font-weight: 500;
+}
+
+.verse-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.torah-chapter {
+  margin: 2.2rem 0 1rem;
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.torah-chapter:first-child {
+  margin-top: 0;
 }
 
 /* Commentaries under verse */
@@ -403,4 +409,173 @@ body {
 
 .hidden {
   display: none !important;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .header-inner {
+    padding: 0.6rem 1rem;
+  }
+
+  .page {
+    padding: 1.1rem 1rem 4rem;
+  }
+
+  .chapter-bar {
+    gap: 0.7rem;
+  }
+
+  .picker-select {
+    font-size: 1.05rem;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+
+  .parsha-select {
+    flex: 1 1 100%;
+  }
+
+  .chapter-select,
+  .verse-select {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .chapter-heading {
+    font-size: 1.45rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .torah-chapter {
+    font-size: 1.7rem;
+  }
+
+  .verse-line {
+    font-size: 1.32rem;
+    gap: 0.4rem;
+  }
+
+  .verse-num {
+    flex-basis: 1.6rem;
+    font-size: 0.8rem;
+  }
+
+  .comments {
+    padding-right: 0.8rem;
+  }
+
+  .comment {
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+
+  .pager {
+    gap: 0.5rem;
+  }
+
+  .pager-btn {
+    padding: 0.5rem 0;
+  }
+
+  /* Source drawer becomes a bottom sheet */
+  .source-drawer {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 88vh;
+    border-right: none;
+    border-top: 1px solid var(--border);
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 -6px 28px rgba(0, 0, 0, 0.18);
+  }
+
+  .drawer-header {
+    padding: 0.9rem 1.1rem;
+  }
+
+  .drawer-body {
+    padding: 1.1rem 1.1rem 3rem;
+    font-size: 1.08rem;
+    line-height: 1.85;
+  }
+}
+
+/* Print */
+@media print {
+  @page {
+    margin: 2cm;
+  }
+
+  :root {
+    --bg: #fff;
+    --surface: #fff;
+    --text: #000;
+    --muted: #444;
+    --border: #bbb;
+    --accent: #000;
+    --link: #000;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .header,
+  .chapter-bar,
+  .pager,
+  .source-drawer,
+  .drawer-backdrop {
+    display: none !important;
+  }
+
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .chapter-heading {
+    font-size: 20pt;
+  }
+
+  .torah-chapter {
+    font-size: 16pt;
+    break-after: avoid;
+  }
+
+  .verse-line {
+    font-size: 14pt;
+    break-after: avoid;
+    break-inside: avoid;
+  }
+
+  .comment {
+    font-size: 11pt;
+    line-height: 1.6;
+    break-inside: avoid;
+  }
+
+  .comment-meta {
+    font-size: 9pt;
+  }
+
+  .cite-link,
+  .essay-ref-link {
+    color: #000;
+    text-decoration: none;
+  }
+
+  .essays-block {
+    break-before: auto;
+  }
+
+  .essay-item {
+    break-inside: avoid;
+  }
+
+  .essay-item .cite-link {
+    font-size: 9pt;
+  }
 }

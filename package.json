@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "index": "node scripts/build-index.mjs",
+    "aliyot": "node scripts/build-aliyot.mjs",
+    "verse-index": "node scripts/build-verse-index.mjs",
     "search": "node scripts/search-corpus.mjs",
     "dev": "node web/server.mjs",
     "start": "node web/server.mjs"
