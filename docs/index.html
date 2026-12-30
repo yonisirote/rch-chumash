@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="חומש הרח״ה — פירושי הרב חיים הירשנזון על התורה והמקורות המלאים." />
+  <meta name="theme-color" content="#faf7f0" />
   <title>חומש הרח״ה</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -10,43 +12,51 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">דילוג לתוכן</a>
+
   <header class="header">
     <div class="header-inner">
       <div class="site-title">חומש הרח״ה</div>
     </div>
   </header>
 
-  <main class="page">
+  <main class="page" id="mainContent" tabindex="-1">
     <div class="chapter-bar">
       <nav class="book-nav" id="bookNav" aria-label="בחירת חומש"></nav>
       <nav class="picker" id="picker" aria-label="בחירת פרשה, פרק ופסוק"></nav>
     </div>
 
-    <section id="chumashView" class="chumash-view">
-      <h1 class="chapter-heading" id="chumashHeading"></h1>
+    <div id="viewStatus" class="view-status" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+    <section id="chumashView" class="chumash-view" aria-busy="false">
+      <h1 class="chapter-heading" id="chumashHeading" tabindex="-1"></h1>
       <div id="peshatContainer"></div>
 
-      <section class="essays-block" id="essaysBlock">
+      <section class="essays-block hidden" id="essaysBlock">
         <h2 class="essays-heading">הרחבות ומאמרים</h2>
         <ol class="essays-list" id="essaysList"></ol>
       </section>
     </section>
 
-    <nav class="pager" id="pager"></nav>
+    <nav class="pager" id="pager" aria-label="ניווט בין פרקים"></nav>
   </main>
 
   <!-- ORIGINAL TEXT READER DRAWER -->
-  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
-  <aside id="sourceDrawer" class="source-drawer hidden" aria-hidden="true">
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside id="sourceDrawer" class="source-drawer hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawerBook" aria-describedby="drawerLocation" tabindex="-1">
     <div class="drawer-header">
       <div>
         <div id="drawerBook" class="drawer-book"></div>
         <div id="drawerLocation" class="drawer-location"></div>
       </div>
-      <button id="drawerClose" class="drawer-close" aria-label="סגור">✕</button>
+      <button id="drawerClose" class="drawer-close" type="button" aria-label="סגירת המקור" title="סגירה (Esc)">✕</button>
     </div>
-    <div id="drawerBody" class="drawer-body"></div>
+    <div id="drawerBody" class="drawer-body" role="region" aria-label="תוכן המקור" tabindex="0"></div>
   </aside>
+
+  <noscript>
+    <p class="noscript-message">להצגת החומש יש להפעיל JavaScript בדפדפן.</p>
+  </noscript>
 
   <script type="module" src="./app.js"></script>
 </body>

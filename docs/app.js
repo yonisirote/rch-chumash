@@ -4,6 +4,10 @@ let currentParshaIdx = 0;
 let currentChapterIdx = 0; // index into parsha.torahChapters
 let currentVerseN = null; // null = whole chapter
 let sources = {}; // source id -> source, for the current view
+let navigationRequest = 0;
+let loadingTimer = null;
+let drawerOpener = null;
+let navigationListenersAdded = false;
 
 const fileCache = new Map();
 
@@ -12,6 +16,10 @@ const backdrop = document.getElementById('drawerBackdrop');
 const drawerBook = document.getElementById('drawerBook');
 const drawerLocation = document.getElementById('drawerLocation');
 const drawerBody = document.getElementById('drawerBody');
+const drawerClose = document.getElementById('drawerClose');
+const mainContent = document.getElementById('mainContent');
+const chumashView = document.getElementById('chumashView');
+const viewStatus = document.getElementById('viewStatus');
 
 function esc(str) {
   return String(str)
@@ -19,6 +27,51 @@ function esc(str) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function setBusy(isBusy) {
+  chumashView.setAttribute('aria-busy', String(isBusy));
+}
+
+function clearStatus() {
+  if (loadingTimer) {
+    clearTimeout(loadingTimer);
+    loadingTimer = null;
+  }
+  viewStatus.hidden = true;
+  viewStatus.classList.remove('loading', 'error');
+  viewStatus.replaceChildren();
+}
+
+function showStatus(message, { loading = false, onRetry = null } = {}) {
+  if (loadingTimer) {
+    clearTimeout(loadingTimer);
+    loadingTimer = null;
+  }
+  viewStatus.hidden = false;
+  viewStatus.classList.toggle('loading', loading);
+  viewStatus.classList.toggle('error', Boolean(onRetry));
+  viewStatus.replaceChildren();
+
+  if (loading) {
+    const indicator = document.createElement('span');
+    indicator.className = 'loading-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    viewStatus.appendChild(indicator);
+  }
+
+  const text = document.createElement('span');
+  text.textContent = message;
+  viewStatus.appendChild(text);
+
+  if (onRetry) {
+    const retry = document.createElement('button');
+    retry.className = 'status-retry';
+    retry.type = 'button';
+    retry.textContent = 'נסו שוב';
+    retry.addEventListener('click', onRetry);
+    viewStatus.appendChild(retry);
+  }
 }
 
 // 1 -> א׳, 15 -> ט״ו, 11 -> י״א
@@ -32,9 +85,19 @@ function heNum(n) {
 }
 
 // Original text drawer
-function openSource(sourceId) {
+function setPageInert(isInert) {
+  for (const element of [document.querySelector('.header'), mainContent, document.querySelector('.skip-link')]) {
+    if (element) element.inert = isInert;
+  }
+}
+
+function openSource(sourceId, trigger) {
   const src = sources[sourceId];
   if (!src) return;
+
+  if (drawer.classList.contains('hidden')) {
+    drawerOpener = trigger || document.activeElement;
+  }
   drawerBook.textContent = src.book;
   drawerLocation.textContent = src.location;
   drawerBody.textContent = src.text;
@@ -42,20 +105,53 @@ function openSource(sourceId) {
   drawer.classList.remove('hidden');
   drawer.setAttribute('aria-hidden', 'false');
   backdrop.classList.remove('hidden');
+  setPageInert(true);
   document.body.style.overflow = 'hidden';
+  drawerClose.focus({ preventScroll: true });
 }
 
-function closeDrawer() {
+function closeDrawer({ restoreFocus = true } = {}) {
+  const wasOpen = !drawer.classList.contains('hidden');
   drawer.classList.add('hidden');
   drawer.setAttribute('aria-hidden', 'true');
   backdrop.classList.add('hidden');
+  setPageInert(false);
   document.body.style.overflow = '';
+
+  if (wasOpen && restoreFocus && drawerOpener?.isConnected) {
+    drawerOpener.focus({ preventScroll: true });
+  }
+  if (wasOpen) drawerOpener = null;
 }
 
-document.getElementById('drawerClose').addEventListener('click', closeDrawer);
-backdrop.addEventListener('click', closeDrawer);
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeDrawer();
+drawerClose.addEventListener('click', () => closeDrawer());
+backdrop.addEventListener('click', () => closeDrawer());
+document.addEventListener('keydown', (event) => {
+  if (drawer.classList.contains('hidden')) return;
+
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    closeDrawer();
+    return;
+  }
+
+  if (event.key !== 'Tab') return;
+  const focusable = [...drawer.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')];
+  if (focusable.length === 0) {
+    event.preventDefault();
+    drawer.focus();
+    return;
+  }
+
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && (document.activeElement === first || !drawer.contains(document.activeElement))) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && (document.activeElement === last || !drawer.contains(document.activeElement))) {
+    event.preventDefault();
+    first.focus();
+  }
 });
 
 function makeSelect(className, label, options, value, onChange) {
@@ -116,8 +212,10 @@ function renderNav() {
       bookNav.classList.remove('hidden');
       books.forEach((b, idx) => {
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = `book-btn${idx === currentBookIdx ? ' active' : ''}`;
         btn.textContent = b.name;
+        if (idx === currentBookIdx) btn.setAttribute('aria-current', 'page');
         btn.addEventListener('click', () => show(idx, 0, 0, null));
         bookNav.appendChild(btn);
       });
@@ -185,9 +283,12 @@ function renderNav() {
   const next = flatIdx >= 0 && flatIdx < flat.length - 1 ? flat[flatIdx + 1] : null;
 
   const pager = document.getElementById('pager');
+  pager.setAttribute('aria-label', verseMode ? 'ניווט בין פסוקים' : 'ניווט בין פרקים');
+  const prevLabel = prev ? pagerLabels(prev) : '';
+  const nextLabel = next ? pagerLabels(next) : '';
   pager.innerHTML = `
-    <div>${prev ? `<button class="pager-btn" id="prevBtn">→ ${esc(pagerLabels(prev))}</button>` : ''}</div>
-    <div>${next ? `<button class="pager-btn" id="nextBtn">${esc(pagerLabels(next))} ←</button>` : ''}</div>
+    <div>${prev ? `<button type="button" class="pager-btn" id="prevBtn" aria-label="הקודם: ${esc(prevLabel)}">→ ${esc(prevLabel)}</button>` : ''}</div>
+    <div>${next ? `<button type="button" class="pager-btn" id="nextBtn" aria-label="הבא: ${esc(nextLabel)}">${esc(nextLabel)} ←</button>` : ''}</div>
   `;
   if (prev) document.getElementById('prevBtn').addEventListener('click', () => show(prev.bi, prev.pi, prev.ci, prev.vn));
   if (next) document.getElementById('nextBtn').addEventListener('click', () => show(next.bi, next.pi, next.ci, next.vn));
@@ -233,7 +334,7 @@ function renderPeshat(files, tc, vn) {
       let html = `<p class="verse-line"><span class="verse-num">${esc(vNum)}</span><span class="verse-text">${aliyahMark}${esc(v.hebrew)}</span></p>`;
 
       if (hasComments) {
-        html += '<div class="comments">';
+        html += `<div class="comments" role="group" aria-label="פירושים לפסוק ${esc(vNum)}">`;
         for (const c of v.entries) {
           const summaryHeader = c.isSummary
             ? `<span class="summary-note">תקציר (אינו לשון המחבר המקורית)</span>`
@@ -248,10 +349,10 @@ function renderPeshat(files, tc, vn) {
               essayNumbers.set(key, heNum(essayNumbers.size + 1));
               shownEssays.push(essay);
             }
-            essayLink = `<button class="essay-ref-link" data-source="${esc(essay.sourceId)}">הרחבה ${esc(essayNumbers.get(key))}</button>`;
+            essayLink = `<button type="button" class="essay-ref-link" data-source="${esc(essay.sourceId)}">הרחבה ${esc(essayNumbers.get(key))}</button>`;
           }
           const citeEl = c.sourceId
-            ? `<button class="cite-link" data-source="${esc(c.sourceId)}">${esc(citeLabel)}</button>`
+            ? `<button type="button" class="cite-link" data-source="${esc(c.sourceId)}">${esc(citeLabel)}</button>`
             : `<span class="cite-plain">${esc(c.citation)}</span>`;
 
           html += `
@@ -281,13 +382,16 @@ function renderPeshat(files, tc, vn) {
     essaysBlock.classList.add('hidden');
   } else {
     essaysBlock.classList.remove('hidden');
-    for (const e of shownEssays) {
+    for (const [index, e] of shownEssays.entries()) {
       const li = document.createElement('li');
       li.className = 'essay-item';
       li.innerHTML = `
-        <span class="essay-item-title">${esc(e.title)}</span>
-        <div class="essay-item-meta">
-          <button class="cite-link" data-source="${esc(e.sourceId)}">${esc(e.citation)} — לקריאת המקור המלא</button>
+        <span class="essay-number">${esc(heNum(index + 1))}</span>
+        <div>
+          <span class="essay-item-title">${esc(e.title)}</span>
+          <div class="essay-item-meta">
+            <button type="button" class="cite-link" data-source="${esc(e.sourceId)}">${esc(e.citation)} — לקריאת המקור המלא</button>
+          </div>
         </div>
       `;
       essaysList.appendChild(li);
@@ -295,41 +399,79 @@ function renderPeshat(files, tc, vn) {
   }
 
   document.querySelectorAll('[data-source]').forEach((btn) => {
-    btn.addEventListener('click', () => openSource(btn.dataset.source));
+    btn.addEventListener('click', () => openSource(btn.dataset.source, btn));
   });
 }
 
 async function fetchFile(file) {
   if (!fileCache.has(file)) {
-    fileCache.set(file, fetch(file).then((r) => r.json()));
+    const request = fetch(file)
+      .then((response) => {
+        if (!response.ok) throw new Error(`Could not load ${file}: HTTP ${response.status}`);
+        return response.json();
+      })
+      .catch((error) => {
+        // Do not cache a rejected request; the retry button should be able to recover.
+        fileCache.delete(file);
+        throw error;
+      });
+    fileCache.set(file, request);
   }
   return fileCache.get(file);
 }
 
 async function show(bookIdx, parshaIdx, chapterIdx, verseN, updateHash = true) {
-  const book = books[bookIdx];
-  const parsha = book.parshiot[parshaIdx];
-  const tc = parsha.torahChapters[chapterIdx];
+  const requestId = ++navigationRequest;
+  setBusy(true);
+  if (loadingTimer) clearTimeout(loadingTimer);
+  loadingTimer = setTimeout(() => {
+    if (requestId === navigationRequest) showStatus('טוען את הפרק…', { loading: true });
+  }, 150);
 
-  const files = await Promise.all(
-    tc.files.map((id) => fetchFile(parsha.chapters.find((c) => c.id === id).file))
-  );
+  try {
+    const book = books[bookIdx];
+    const parsha = book?.parshiot[parshaIdx];
+    const tc = parsha?.torahChapters[chapterIdx];
+    if (!book || !parsha || !tc) throw new Error('Invalid chapter location');
 
-  currentBookIdx = bookIdx;
-  currentParshaIdx = parshaIdx;
-  currentChapterIdx = chapterIdx;
-  currentVerseN = verseN;
-  sources = Object.assign({}, ...files.map((f) => f.sources || {}));
+    const files = await Promise.all(
+      tc.files.map((id) => {
+        const chapter = parsha.chapters.find((c) => c.id === id);
+        if (!chapter) throw new Error(`Missing chapter file: ${id}`);
+        return fetchFile(chapter.file);
+      })
+    );
 
-  closeDrawer();
-  renderNav();
-  renderPeshat(files, tc, verseN);
+    // A slower response must not overwrite a location selected after it.
+    if (requestId !== navigationRequest) return;
 
-  const targetHash = `#${book.id}/${parsha.id}/${tc.n}${verseN !== null ? `/${verseN}` : ''}`;
-  if (updateHash && location.hash !== targetHash) {
-    history.pushState(null, '', targetHash);
+    currentBookIdx = bookIdx;
+    currentParshaIdx = parshaIdx;
+    currentChapterIdx = chapterIdx;
+    currentVerseN = verseN;
+    sources = Object.assign({}, ...files.map((f) => f.sources || {}));
+
+    closeDrawer({ restoreFocus: false });
+    renderNav();
+    renderPeshat(files, tc, verseN);
+
+    const targetHash = `#${book.id}/${parsha.id}/${tc.n}${verseN !== null ? `/${verseN}` : ''}`;
+    if (updateHash && location.hash !== targetHash) {
+      history.pushState(null, '', targetHash);
+    }
+
+    clearStatus();
+    setBusy(false);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  } catch (error) {
+    if (requestId !== navigationRequest) return;
+    console.error('Could not display chapter:', error);
+    clearStatus();
+    setBusy(false);
+    showStatus('לא הצלחנו לטעון את הפרק. אפשר לנסות שוב.', {
+      onRetry: () => show(bookIdx, parshaIdx, chapterIdx, verseN, updateHash),
+    });
   }
-  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 // Hash formats:
@@ -386,20 +528,41 @@ function resolveHash(rawHash) {
   return [bi, pi, ci, vn];
 }
 
+function onLocationChange() {
+  const [nb, np, nc, nv] = resolveHash(location.hash);
+  if (nb !== currentBookIdx || np !== currentParshaIdx || nc !== currentChapterIdx || nv !== currentVerseN) {
+    show(nb, np, nc, nv, false);
+  }
+}
+
 async function init() {
-  const res = await fetch('./data/index.json');
-  const idx = await res.json();
-  books = idx.books;
+  setBusy(true);
+  if (loadingTimer) clearTimeout(loadingTimer);
+  loadingTimer = setTimeout(() => {
+    showStatus('טוען את החומש…', { loading: true });
+  }, 150);
 
-  const [bi, pi, ci, vn] = resolveHash(location.hash);
-  await show(bi, pi, ci, vn, false);
+  try {
+    const response = await fetch('./data/index.json');
+    if (!response.ok) throw new Error(`Could not load index: HTTP ${response.status}`);
+    const idx = await response.json();
+    if (!Array.isArray(idx.books) || idx.books.length === 0) throw new Error('Invalid book index');
+    books = idx.books;
 
-  window.addEventListener('hashchange', () => {
-    const [nb, np, nc, nv] = resolveHash(location.hash);
-    if (nb !== currentBookIdx || np !== currentParshaIdx || nc !== currentChapterIdx || nv !== currentVerseN) {
-      show(nb, np, nc, nv, false);
+    const [bi, pi, ci, vn] = resolveHash(location.hash);
+    await show(bi, pi, ci, vn, false);
+
+    if (!navigationListenersAdded) {
+      window.addEventListener('hashchange', onLocationChange);
+      window.addEventListener('popstate', onLocationChange);
+      navigationListenersAdded = true;
     }
-  });
+  } catch (error) {
+    console.error('Could not initialize reader:', error);
+    clearStatus();
+    setBusy(false);
+    showStatus('לא הצלחנו לטעון את החומש. בדקו את החיבור ונסו שוב.', { onRetry: init });
+  }
 }
 
 init();
