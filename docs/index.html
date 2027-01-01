@@ -17,6 +17,14 @@
   <header class="header">
     <div class="header-inner">
       <div class="site-title">חומש הרח״ה</div>
+      <button id="printOpen" class="print-trigger" type="button" aria-haspopup="dialog" aria-controls="printModal" title="הדפסה">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9" />
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+          <rect x="6" y="14" width="12" height="8" />
+        </svg>
+        <span>הדפסה</span>
+      </button>
     </div>
   </header>
 
@@ -53,6 +61,66 @@
     </div>
     <div id="drawerBody" class="drawer-body" role="region" aria-label="תוכן המקור" tabindex="0"></div>
   </aside>
+
+  <!-- PRINT OPTIONS DIALOG -->
+  <div id="printBackdrop" class="modal-backdrop hidden" aria-hidden="true"></div>
+  <section id="printModal" class="print-modal hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="printModalTitle" tabindex="-1">
+    <div class="modal-header">
+      <h2 id="printModalTitle" class="modal-title">הדפסה (שחור־לבן)</h2>
+      <button id="printClose" class="drawer-close" type="button" aria-label="סגירת חלון ההדפסה" title="סגירה (Esc)">✕</button>
+    </div>
+    <form id="printForm" class="print-form">
+      <fieldset class="print-fieldset">
+        <legend class="print-legend">מה להדפיס</legend>
+        <label class="print-option">
+          <input type="radio" name="printScope" value="chapter" checked />
+          <span>
+            <strong>הפרק הנוכחי</strong>
+            <span id="printChapterDetail" class="print-option-detail"></span>
+          </span>
+        </label>
+        <label class="print-option">
+          <input type="radio" name="printScope" value="parsha" />
+          <span>
+            <strong>הפרשה כולה</strong>
+            <span id="printParshaDetail" class="print-option-detail"></span>
+          </span>
+        </label>
+        <label class="print-option">
+          <input type="radio" name="printScope" value="custom" />
+          <span>
+            <strong>טווח מותאם אישית</strong>
+            <span class="print-option-detail">בחירת פרקים ופסוקים (אפשר להוסיף כמה טווחים)</span>
+          </span>
+        </label>
+      </fieldset>
+
+      <div id="customRangesPanel" class="custom-ranges hidden">
+        <div id="customRangesList" class="custom-ranges-list"></div>
+        <button id="addRangeBtn" class="add-range-btn" type="button">+ הוספת טווח</button>
+      </div>
+
+      <div class="print-divider"></div>
+
+      <label class="print-checkbox">
+        <input id="printExpanded" type="checkbox" />
+        <span>
+          <strong>כולל הרחבות ומאמרים מלאים</strong>
+          <span class="print-option-detail">מדפיס את הטקסט המלא של ההרחבות המוזכרות בסוף ההדפסה</span>
+        </span>
+      </label>
+
+      <p id="printError" class="print-error" role="alert" hidden></p>
+
+      <div class="modal-actions">
+        <button id="printCancel" class="modal-btn" type="button">ביטול</button>
+        <button id="printSubmit" class="modal-btn modal-btn-primary" type="submit">הדפסה</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- PRINT-ONLY CONTAINER (populated on demand when printing via the Print dialog) -->
+  <section id="printRoot" class="print-root" aria-hidden="true"></section>
 
   <noscript>
     <p class="noscript-message">להצגת החומש יש להפעיל JavaScript בדפדפן.</p>

@@ -107,6 +107,28 @@ select:focus-visible,
   letter-spacing: -0.01em;
 }
 
+.print-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+.print-trigger:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--control-hover);
+}
+
 /* Main page */
 .page {
   max-width: 760px;
@@ -534,6 +556,273 @@ select:focus-visible,
   text-align: center;
 }
 
+/* Print options modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 17, 13, 0.36);
+  z-index: 60;
+}
+
+.print-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 2rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+}
+
+.modal-header {
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.modal-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.print-form {
+  padding: 1rem 1.2rem 1.15rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.print-fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.print-legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.print-option,
+.print-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  cursor: pointer;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.print-option input,
+.print-checkbox input {
+  margin-top: 0.25rem;
+  accent-color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.print-option strong,
+.print-checkbox strong {
+  display: block;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.print-option-detail {
+  display: block;
+  font-size: 0.79rem;
+  color: var(--muted);
+}
+
+.custom-ranges {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.custom-ranges-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.range-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.range-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.range-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.range-select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 2.25rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236c6257' stroke-width='1.5'/%3E%3C/svg%3E")
+    no-repeat left 0.55rem center;
+  padding: 0.25rem 0.6rem 0.25rem 1.7rem;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.range-select:hover,
+.range-select:focus-visible {
+  border-color: var(--accent);
+}
+
+.range-book {
+  min-width: 7.5rem;
+}
+
+.range-endpoints {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.range-endpoint {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.range-endpoint-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+
+.range-endpoint .range-select {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.range-remove {
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 0.95rem;
+  padding: 0.25rem 0.45rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.range-remove:hover {
+  background: var(--control-hover);
+  color: var(--link);
+}
+
+.add-range-btn {
+  align-self: flex-start;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--accent);
+  padding: 0.35rem 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  cursor: pointer;
+}
+
+.add-range-btn:hover {
+  border-color: var(--accent);
+  background: var(--control-hover);
+}
+
+.print-divider {
+  border-top: 1px solid var(--border);
+}
+
+.print-error {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--link);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  padding-top: 0.35rem;
+}
+
+.modal-btn {
+  min-height: 2.4rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.modal-btn:hover:not(:disabled) {
+  background: var(--control-hover);
+}
+
+.modal-btn-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.modal-btn-primary:hover:not(:disabled) {
+  opacity: 0.92;
+  background: var(--accent);
+}
+
+.modal-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.print-root {
+  display: none;
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -671,27 +960,39 @@ select:focus-visible,
     font-size: 1.08rem;
     line-height: 1.85;
   }
+
+  .range-endpoints {
+    grid-template-columns: 1fr;
+  }
+
+  .print-trigger {
+    min-height: 2.35rem;
+  }
 }
 
-/* Print */
+/* Print — strict black & white */
 @media print {
   @page {
-    margin: 2cm;
+    margin: 1.8cm;
   }
 
   :root {
     --bg: #fff;
     --surface: #fff;
     --text: #000;
-    --muted: #444;
-    --border: #bbb;
+    --muted: #222;
+    --border: #000;
     --accent: #000;
     --link: #000;
+    --control-hover: #fff;
   }
 
+  html,
   body {
-    background: #fff;
-    color: #000;
+    background: #fff !important;
+    color: #000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 
   .header,
@@ -700,56 +1001,195 @@ select:focus-visible,
   .view-status,
   .skip-link,
   .source-drawer,
-  .drawer-backdrop {
+  .drawer-backdrop,
+  .print-modal,
+  .modal-backdrop {
     display: none !important;
   }
 
-  .page {
+  body.printing-custom .page {
+    display: none !important;
+  }
+
+  body.printing-custom .print-root {
+    display: block !important;
+  }
+
+  .page,
+  .print-root {
     max-width: none;
     padding: 0;
+    color: #000;
+    background: #fff;
+  }
+
+  .print-doc-header {
+    margin: 0 0 1.4rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1.5pt solid #000;
+  }
+
+  .print-doc-title {
+    margin: 0;
+    font-size: 20pt;
+    font-weight: 700;
+    line-height: 1.3;
+    color: #000;
+  }
+
+  .print-doc-subtitle {
+    margin: 0.2rem 0 0;
+    font-family: var(--font-sans);
+    font-size: 9.5pt;
+    color: #222;
+  }
+
+  .print-range-block + .print-range-block {
+    margin-top: 2rem;
+    padding-top: 1.2rem;
+    border-top: 1pt solid #000;
+  }
+
+  .print-range-heading {
+    margin: 0 0 1rem;
+    font-size: 16pt;
+    font-weight: 700;
+    color: #000;
+    break-after: avoid;
   }
 
   .chapter-heading {
-    font-size: 20pt;
+    font-size: 19pt;
+    border-bottom-color: #000;
+    color: #000;
   }
 
   .torah-chapter {
-    font-size: 16pt;
+    font-size: 15pt;
+    color: #000;
     break-after: avoid;
+  }
+
+  .aliyah-mark {
+    color: #000 !important;
+    border-color: #000 !important;
+    background: #fff !important;
+  }
+
+  .verse {
+    margin-bottom: 1.2rem;
+  }
+
+  .verse.plain {
+    margin-bottom: 0.7rem;
   }
 
   .verse-line {
-    font-size: 14pt;
+    font-size: 13.5pt;
+    color: #000;
     break-after: avoid;
     break-inside: avoid;
   }
 
+  .verse-num {
+    color: #222;
+  }
+
+  .comments {
+    border-right: 1pt solid #000;
+    margin-top: 0.45rem;
+    padding-right: 0.85rem;
+    gap: 0.7rem;
+  }
+
   .comment {
-    font-size: 11pt;
+    font-size: 10.5pt;
     line-height: 1.6;
+    color: #000;
     break-inside: avoid;
   }
 
+  .dibbur {
+    color: #000;
+  }
+
+  .summary-note {
+    color: #222;
+    font-size: 8.5pt;
+  }
+
   .comment-meta {
-    font-size: 9pt;
+    font-size: 8.5pt;
+    color: #222;
   }
 
   .cite-link,
+  .cite-plain,
   .essay-ref-link {
-    color: #000;
-    text-decoration: none;
+    color: #000 !important;
+    text-decoration: none !important;
   }
 
   .essays-block {
+    border-top: 1pt solid #000;
     break-before: auto;
   }
 
   .essay-item {
-    font-size: 11pt;
+    font-size: 10.5pt;
     break-inside: avoid;
   }
 
   .essay-item .cite-link {
-    font-size: 9pt;
+    font-size: 8.5pt;
+  }
+
+  /* Full expanded essays printed at end */
+  .print-essays {
+    margin-top: 2.2rem;
+    padding-top: 1rem;
+    border-top: 1.5pt solid #000;
+    break-before: page;
+  }
+
+  .print-essays-heading {
+    margin: 0 0 1.1rem;
+    font-size: 16pt;
+    font-weight: 700;
+    color: #000;
+    break-after: avoid;
+  }
+
+  .print-essay {
+    margin-bottom: 1.8rem;
+  }
+
+  .print-essay-header {
+    margin-bottom: 0.45rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 0.5pt solid #000;
+    break-after: avoid;
+  }
+
+  .print-essay-title {
+    margin: 0;
+    font-size: 12.5pt;
+    font-weight: 700;
+    color: #000;
+  }
+
+  .print-essay-meta {
+    margin: 0.15rem 0 0;
+    font-family: var(--font-sans);
+    font-size: 8.5pt;
+    color: #222;
+  }
+
+  .print-essay-body {
+    margin: 0;
+    font-size: 10.5pt;
+    line-height: 1.7;
+    color: #000;
+    white-space: pre-line;
   }
 }

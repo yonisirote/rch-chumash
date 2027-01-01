@@ -7,9 +7,13 @@ let sources = {}; // source id -> source, for the current view
 let navigationRequest = 0;
 let loadingTimer = null;
 let drawerOpener = null;
+let printOpener = null;
+let savedDocumentTitle = null;
+let customRanges = [];
 let navigationListenersAdded = false;
 
 const fileCache = new Map();
+const bookChaptersCache = new Map();
 
 const drawer = document.getElementById('sourceDrawer');
 const backdrop = document.getElementById('drawerBackdrop');
@@ -20,6 +24,21 @@ const drawerClose = document.getElementById('drawerClose');
 const mainContent = document.getElementById('mainContent');
 const chumashView = document.getElementById('chumashView');
 const viewStatus = document.getElementById('viewStatus');
+const printOpen = document.getElementById('printOpen');
+const printBackdrop = document.getElementById('printBackdrop');
+const printModal = document.getElementById('printModal');
+const printClose = document.getElementById('printClose');
+const printCancel = document.getElementById('printCancel');
+const printForm = document.getElementById('printForm');
+const printSubmit = document.getElementById('printSubmit');
+const printChapterDetail = document.getElementById('printChapterDetail');
+const printParshaDetail = document.getElementById('printParshaDetail');
+const customRangesPanel = document.getElementById('customRangesPanel');
+const customRangesList = document.getElementById('customRangesList');
+const addRangeBtn = document.getElementById('addRangeBtn');
+const printExpanded = document.getElementById('printExpanded');
+const printError = document.getElementById('printError');
+const printRoot = document.getElementById('printRoot');
 
 function esc(str) {
   return String(str)
@@ -95,6 +114,7 @@ function openSource(sourceId, trigger) {
   const src = sources[sourceId];
   if (!src) return;
 
+  closePrintModal({ restoreFocus: false });
   if (drawer.classList.contains('hidden')) {
     drawerOpener = trigger || document.activeElement;
   }
@@ -115,8 +135,10 @@ function closeDrawer({ restoreFocus = true } = {}) {
   drawer.classList.add('hidden');
   drawer.setAttribute('aria-hidden', 'true');
   backdrop.classList.add('hidden');
-  setPageInert(false);
-  document.body.style.overflow = '';
+  if (printModal.classList.contains('hidden')) {
+    setPageInert(false);
+    document.body.style.overflow = '';
+  }
 
   if (wasOpen && restoreFocus && drawerOpener?.isConnected) {
     drawerOpener.focus({ preventScroll: true });
@@ -124,35 +146,644 @@ function closeDrawer({ restoreFocus = true } = {}) {
   if (wasOpen) drawerOpener = null;
 }
 
-drawerClose.addEventListener('click', () => closeDrawer());
-backdrop.addEventListener('click', () => closeDrawer());
-document.addEventListener('keydown', (event) => {
-  if (drawer.classList.contains('hidden')) return;
-
-  if (event.key === 'Escape') {
-    event.preventDefault();
-    closeDrawer();
-    return;
-  }
-
-  if (event.key !== 'Tab') return;
-  const focusable = [...drawer.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')];
+function trapDialogFocus(dialog, event) {
+  const focusable = [
+    ...dialog.querySelectorAll(
+      'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    ),
+  ].filter((el) => el.offsetParent !== null);
   if (focusable.length === 0) {
     event.preventDefault();
-    drawer.focus();
+    dialog.focus();
     return;
   }
 
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
-  if (event.shiftKey && (document.activeElement === first || !drawer.contains(document.activeElement))) {
+  if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
     event.preventDefault();
     last.focus();
-  } else if (!event.shiftKey && (document.activeElement === last || !drawer.contains(document.activeElement))) {
+  } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
     event.preventDefault();
     first.focus();
   }
+}
+
+drawerClose.addEventListener('click', () => closeDrawer());
+backdrop.addEventListener('click', () => closeDrawer());
+document.addEventListener('keydown', (event) => {
+  const modalOpen = !printModal.classList.contains('hidden');
+  const drawerOpen = !drawer.classList.contains('hidden');
+  if (!modalOpen && !drawerOpen) return;
+
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    if (modalOpen) closePrintModal();
+    else closeDrawer();
+    return;
+  }
+
+  if (event.key === 'Tab') {
+    trapDialogFocus(modalOpen ? printModal : drawer, event);
+  }
 });
+
+// ---- Print options modal & black-and-white custom print builder ----
+
+function getBookChapters(bookIdx) {
+  if (bookChaptersCache.has(bookIdx)) return bookChaptersCache.get(bookIdx);
+
+  const book = books[bookIdx];
+  const byNum = new Map();
+  for (const parsha of book.parshiot) {
+    const aliyahByRef = new Map((parsha.aliyot || []).map((a) => [a.ref, a]));
+    for (const tc of parsha.torahChapters) {
+      let entry = byNum.get(tc.n);
+      if (!entry) {
+        entry = { n: tc.n, label: tc.label, segments: [], verses: [] };
+        byNum.set(tc.n, entry);
+      }
+      const filePaths = tc.files
+        .map((id) => parsha.chapters.find((c) => c.id === id)?.file)
+        .filter(Boolean);
+      entry.segments.push({
+        parsha,
+        filePaths,
+        verses: tc.verses,
+        aliyahByRef,
+      });
+      for (const v of tc.verses) {
+        if (!entry.verses.some((x) => x.n === v.n)) entry.verses.push(v);
+      }
+    }
+  }
+
+  const list = [...byNum.values()].sort((a, b) => a.n - b.n);
+  for (const ch of list) ch.verses.sort((a, b) => a.n - b.n);
+  bookChaptersCache.set(bookIdx, list);
+  return list;
+}
+
+function defaultRangeForCurrentView() {
+  const parsha = books[currentBookIdx]?.parshiot[currentParshaIdx];
+  const tc = parsha?.torahChapters[currentChapterIdx];
+  if (!tc || tc.verses.length === 0) {
+    return { bookIdx: 0, fromCh: 1, fromV: 1, toCh: 1, toV: 1 };
+  }
+  const firstV = currentVerseN !== null ? currentVerseN : tc.verses[0].n;
+  const lastV = currentVerseN !== null ? currentVerseN : tc.verses[tc.verses.length - 1].n;
+  return {
+    bookIdx: currentBookIdx,
+    fromCh: tc.n,
+    fromV: firstV,
+    toCh: tc.n,
+    toV: lastV,
+  };
+}
+
+function isRangeValid(r) {
+  return r.fromCh < r.toCh || (r.fromCh === r.toCh && r.fromV <= r.toV);
+}
+
+function selectedPrintScope() {
+  return printForm.querySelector('input[name="printScope"]:checked')?.value || 'chapter';
+}
+
+function setPrintError(message) {
+  if (!message) {
+    printError.hidden = true;
+    printError.textContent = '';
+  } else {
+    printError.hidden = false;
+    printError.textContent = message;
+  }
+}
+
+function validatePrintForm() {
+  if (selectedPrintScope() !== 'custom') {
+    setPrintError('');
+    printSubmit.disabled = false;
+    return true;
+  }
+  if (customRanges.length === 0) {
+    setPrintError('יש להוסיף לפחות טווח אחד.');
+    printSubmit.disabled = true;
+    return false;
+  }
+  const invalidIdx = customRanges.findIndex((r) => !isRangeValid(r));
+  if (invalidIdx >= 0) {
+    setPrintError(`בטווח ${heNum(invalidIdx + 1)}: סוף הטווח קודם לתחילתו.`);
+    printSubmit.disabled = true;
+    return false;
+  }
+  setPrintError('');
+  printSubmit.disabled = false;
+  return true;
+}
+
+function renderCustomRanges() {
+  customRangesList.innerHTML = '';
+
+  customRanges.forEach((range, idx) => {
+    const chapters = getBookChapters(range.bookIdx);
+    const fromChObj = chapters.find((c) => c.n === range.fromCh) || chapters[0];
+    const toChObj = chapters.find((c) => c.n === range.toCh) || chapters[0];
+    range.fromCh = fromChObj.n;
+    range.toCh = toChObj.n;
+    if (!fromChObj.verses.some((v) => v.n === range.fromV)) range.fromV = fromChObj.verses[0].n;
+    if (!toChObj.verses.some((v) => v.n === range.toV)) range.toV = toChObj.verses[toChObj.verses.length - 1].n;
+
+    const row = document.createElement('div');
+    row.className = 'range-row';
+
+    const head = document.createElement('div');
+    head.className = 'range-row-head';
+
+    const bookSelect = document.createElement('select');
+    bookSelect.className = 'range-select range-book';
+    bookSelect.setAttribute('aria-label', `חומש לטווח ${idx + 1}`);
+    books.forEach((b, bi) => bookSelect.appendChild(new Option(b.name, String(bi))));
+    bookSelect.value = String(range.bookIdx);
+    bookSelect.addEventListener('change', () => {
+      const nextBook = Number(bookSelect.value);
+      const nextChapters = getBookChapters(nextBook);
+      const firstCh = nextChapters[0];
+      range.bookIdx = nextBook;
+      range.fromCh = firstCh.n;
+      range.fromV = firstCh.verses[0].n;
+      range.toCh = firstCh.n;
+      range.toV = firstCh.verses[firstCh.verses.length - 1].n;
+      renderCustomRanges();
+    });
+    head.appendChild(bookSelect);
+
+    if (customRanges.length > 1) {
+      const removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'range-remove';
+      removeBtn.setAttribute('aria-label', `הסרת טווח ${idx + 1}`);
+      removeBtn.title = 'הסרת טווח';
+      removeBtn.textContent = '✕';
+      removeBtn.addEventListener('click', () => {
+        customRanges.splice(idx, 1);
+        renderCustomRanges();
+      });
+      head.appendChild(removeBtn);
+    }
+
+    const endpoints = document.createElement('div');
+    endpoints.className = 'range-endpoints';
+
+    const makeEndpoint = (labelText, chVal, vVal, chObj, onChChange, onVChange) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'range-endpoint';
+
+      const lbl = document.createElement('span');
+      lbl.className = 'range-endpoint-label';
+      lbl.textContent = labelText;
+      wrap.appendChild(lbl);
+
+      const chSelect = document.createElement('select');
+      chSelect.className = 'range-select';
+      chSelect.setAttribute('aria-label', `${labelText} פרק`);
+      chapters.forEach((c) => chSelect.appendChild(new Option(`פרק ${c.label}`, String(c.n))));
+      chSelect.value = String(chVal);
+      chSelect.addEventListener('change', () => onChChange(Number(chSelect.value)));
+      wrap.appendChild(chSelect);
+
+      const vSelect = document.createElement('select');
+      vSelect.className = 'range-select';
+      vSelect.setAttribute('aria-label', `${labelText} פסוק`);
+      chObj.verses.forEach((v) => vSelect.appendChild(new Option(`פסוק ${v.label}`, String(v.n))));
+      vSelect.value = String(vVal);
+      vSelect.addEventListener('change', () => onVChange(Number(vSelect.value)));
+      wrap.appendChild(vSelect);
+
+      return wrap;
+    };
+
+    endpoints.appendChild(
+      makeEndpoint(
+        'מ־',
+        range.fromCh,
+        range.fromV,
+        fromChObj,
+        (nextCh) => {
+          const chData = chapters.find((c) => c.n === nextCh) || chapters[0];
+          range.fromCh = chData.n;
+          range.fromV = chData.verses[0].n;
+          if (range.toCh < range.fromCh) {
+            range.toCh = chData.n;
+            range.toV = chData.verses[chData.verses.length - 1].n;
+          }
+          renderCustomRanges();
+        },
+        (nextV) => {
+          range.fromV = nextV;
+          if (range.toCh === range.fromCh && range.toV < range.fromV) {
+            range.toV = range.fromV;
+          }
+          renderCustomRanges();
+        }
+      )
+    );
+
+    endpoints.appendChild(
+      makeEndpoint(
+        'עד',
+        range.toCh,
+        range.toV,
+        toChObj,
+        (nextCh) => {
+          const chData = chapters.find((c) => c.n === nextCh) || chapters[0];
+          range.toCh = chData.n;
+          range.toV = chData.verses[chData.verses.length - 1].n;
+          renderCustomRanges();
+        },
+        (nextV) => {
+          range.toV = nextV;
+          validatePrintForm();
+        }
+      )
+    );
+
+    row.appendChild(head);
+    row.appendChild(endpoints);
+    customRangesList.appendChild(row);
+  });
+
+  validatePrintForm();
+}
+
+function cleanupCustomPrint() {
+  document.body.classList.remove('printing-custom');
+  printRoot.innerHTML = '';
+  if (savedDocumentTitle !== null) {
+    document.title = savedDocumentTitle;
+    savedDocumentTitle = null;
+  }
+}
+
+function openPrintModal(trigger) {
+  if (books.length === 0) return;
+
+  cleanupCustomPrint();
+  closeDrawer({ restoreFocus: false });
+
+  const book = books[currentBookIdx];
+  const parsha = book.parshiot[currentParshaIdx];
+  const tc = parsha.torahChapters[currentChapterIdx];
+
+  printChapterDetail.textContent = `${book.name} · ${parsha.name} · פרק ${tc.label}`;
+  printParshaDetail.textContent = `${book.name} · ${parsha.name} (${parsha.torahChapters.length} פרקים)`;
+
+  customRanges = [defaultRangeForCurrentView()];
+  renderCustomRanges();
+  updateScopeVisibility();
+
+  if (printModal.classList.contains('hidden')) {
+    printOpener = trigger || document.activeElement;
+  }
+  printModal.classList.remove('hidden');
+  printModal.setAttribute('aria-hidden', 'false');
+  printBackdrop.classList.remove('hidden');
+  setPageInert(true);
+  document.body.style.overflow = 'hidden';
+  printSubmit.disabled = false;
+  printSubmit.textContent = 'הדפסה';
+  validatePrintForm();
+  printClose.focus({ preventScroll: true });
+}
+
+function closePrintModal({ restoreFocus = true } = {}) {
+  const wasOpen = !printModal.classList.contains('hidden');
+  printModal.classList.add('hidden');
+  printModal.setAttribute('aria-hidden', 'true');
+  printBackdrop.classList.add('hidden');
+  if (drawer.classList.contains('hidden')) {
+    setPageInert(false);
+    document.body.style.overflow = '';
+  }
+
+  if (wasOpen && restoreFocus && printOpener?.isConnected) {
+    printOpener.focus({ preventScroll: true });
+  }
+  if (wasOpen) printOpener = null;
+}
+
+function updateScopeVisibility() {
+  const isCustom = selectedPrintScope() === 'custom';
+  customRangesPanel.classList.toggle('hidden', !isCustom);
+  validatePrintForm();
+}
+
+function formatRangeHeading(range) {
+  const book = books[range.bookIdx];
+  const chapters = getBookChapters(range.bookIdx);
+  const fromCh = chapters.find((c) => c.n === range.fromCh);
+  const toCh = chapters.find((c) => c.n === range.toCh);
+  const fromVLabel = fromCh?.verses.find((v) => v.n === range.fromV)?.label || heNum(range.fromV);
+  const toVLabel = toCh?.verses.find((v) => v.n === range.toV)?.label || heNum(range.toV);
+  if (range.fromCh === range.toCh) {
+    if (range.fromV === range.toV) return `${book.name} ${fromCh.label}:${fromVLabel}`;
+    return `${book.name} פרק ${fromCh.label} (${fromVLabel}–${toVLabel})`;
+  }
+  return `${book.name} ${fromCh.label}:${fromVLabel} – ${toCh.label}:${toVLabel}`;
+}
+
+async function buildSectionForTorahChapters(book, parsha, torahChapters, heading) {
+  const aliyahByRef = new Map((parsha.aliyot || []).map((a) => [a.ref, a]));
+  const neededFiles = new Set();
+  for (const tc of torahChapters) {
+    for (const id of tc.files) {
+      const ch = parsha.chapters.find((c) => c.id === id);
+      if (ch) neededFiles.add(ch.file);
+    }
+  }
+
+  const fileEntries = await Promise.all([...neededFiles].map(async (f) => [f, await fetchFile(f)]));
+  const dataByFile = new Map(fileEntries);
+
+  const chapterBlocks = [];
+  for (const tc of torahChapters) {
+    const allowedRefs = new Set(tc.verses.map((v) => `${tc.label}:${v.label}`));
+    const seenRefs = new Set();
+    const verses = [];
+
+    for (const id of tc.files) {
+      const ch = parsha.chapters.find((c) => c.id === id);
+      if (!ch) continue;
+      const data = dataByFile.get(ch.file);
+      const essayMap = Object.fromEntries((data.essays || []).map((e) => [e.id, e]));
+
+      for (const v of data.peshatVerses) {
+        if (!allowedRefs.has(v.ref) || seenRefs.has(v.ref)) continue;
+        seenRefs.add(v.ref);
+        verses.push({
+          verse: v,
+          aliyah: aliyahByRef.get(v.ref) || null,
+          filePath: ch.file,
+          essayMap,
+          sources: data.sources || {},
+        });
+      }
+    }
+
+    if (verses.length > 0) {
+      chapterBlocks.push({ label: tc.label, verses });
+    }
+  }
+
+  return { heading, chapterBlocks };
+}
+
+async function buildSectionForCustomRange(range) {
+  const chapters = getBookChapters(range.bookIdx);
+  const selected = chapters.filter((c) => c.n >= range.fromCh && c.n <= range.toCh);
+
+  const neededFiles = new Set();
+  const segmentPlans = [];
+
+  for (const ch of selected) {
+    const vMin = ch.n === range.fromCh ? range.fromV : 1;
+    const vMax = ch.n === range.toCh ? range.toV : Infinity;
+    const matchingSegments = [];
+
+    for (const seg of ch.segments) {
+      const allowedVerses = seg.verses.filter((v) => v.n >= vMin && v.n <= vMax);
+      if (allowedVerses.length === 0) continue;
+      const allowedRefs = new Set(allowedVerses.map((v) => `${ch.label}:${v.label}`));
+      seg.filePaths.forEach((f) => neededFiles.add(f));
+      matchingSegments.push({ seg, allowedRefs });
+    }
+
+    if (matchingSegments.length > 0) {
+      segmentPlans.push({ ch, matchingSegments });
+    }
+  }
+
+  const fileEntries = await Promise.all([...neededFiles].map(async (f) => [f, await fetchFile(f)]));
+  const dataByFile = new Map(fileEntries);
+
+  const chapterBlocks = [];
+  for (const { ch, matchingSegments } of segmentPlans) {
+    const seenRefs = new Set();
+    const verses = [];
+
+    for (const { seg, allowedRefs } of matchingSegments) {
+      for (const filePath of seg.filePaths) {
+        const data = dataByFile.get(filePath);
+        const essayMap = Object.fromEntries((data.essays || []).map((e) => [e.id, e]));
+        for (const v of data.peshatVerses) {
+          if (!allowedRefs.has(v.ref) || seenRefs.has(v.ref)) continue;
+          seenRefs.add(v.ref);
+          verses.push({
+            verse: v,
+            aliyah: seg.aliyahByRef.get(v.ref) || null,
+            filePath,
+            essayMap,
+            sources: data.sources || {},
+          });
+        }
+      }
+    }
+
+    if (verses.length > 0) {
+      chapterBlocks.push({ label: ch.label, verses });
+    }
+  }
+
+  return { heading: formatRangeHeading(range), chapterBlocks };
+}
+
+function renderPrintDocument(docTitle, sections, includeExpanded) {
+  printRoot.innerHTML = '';
+
+  const header = document.createElement('header');
+  header.className = 'print-doc-header';
+  header.innerHTML = `
+    <h1 class="print-doc-title">${esc(docTitle)}</h1>
+    <p class="print-doc-subtitle">חומש הרח״ה — פירושי הרב חיים הירשנזון על התורה${includeExpanded ? ' · כולל הרחבות ומאמרים' : ''}</p>
+  `;
+  printRoot.appendChild(header);
+
+  const essayNumbers = new Map();
+  const printedEssays = [];
+
+  for (const section of sections) {
+    const block = document.createElement('section');
+    block.className = 'print-range-block';
+
+    if (sections.length > 1 && section.heading) {
+      const h = document.createElement('h2');
+      h.className = 'print-range-heading';
+      h.textContent = section.heading;
+      block.appendChild(h);
+    }
+
+    for (const chBlock of section.chapterBlocks) {
+      const chHeading = document.createElement('h2');
+      chHeading.className = 'torah-chapter';
+      chHeading.textContent = `פרק ${chBlock.label}`;
+      block.appendChild(chHeading);
+
+      for (const item of chBlock.verses) {
+        const { verse: v, aliyah, filePath, essayMap, sources: fileSources } = item;
+        const [, vNum] = v.ref.split(':');
+        const hasComments = v.entries && v.entries.length > 0;
+
+        const article = document.createElement('article');
+        article.className = hasComments ? 'verse' : 'verse plain';
+
+        const aliyahMark = aliyah ? `<span class="aliyah-mark">${esc(aliyah.name)}</span>` : '';
+        let html = `<p class="verse-line"><span class="verse-num">${esc(vNum)}</span><span class="verse-text">${aliyahMark}${esc(v.hebrew)}</span></p>`;
+
+        if (hasComments) {
+          html += '<div class="comments">';
+          for (const c of v.entries) {
+            const summaryHeader = c.isSummary
+              ? `<span class="summary-note">תקציר (אינו לשון המחבר המקורית)</span>`
+              : '';
+
+            let essayRefHtml = '';
+            if (includeExpanded && c.essayRef && essayMap[c.essayRef]) {
+              const essay = essayMap[c.essayRef];
+              const key = `${filePath}:${essay.id}`;
+              if (!essayNumbers.has(key)) {
+                const num = heNum(essayNumbers.size + 1);
+                essayNumbers.set(key, num);
+                printedEssays.push({
+                  num,
+                  title: essay.title,
+                  citation: essay.citation,
+                  source: fileSources[essay.sourceId] || null,
+                });
+              }
+              essayRefHtml = `<span class="essay-ref-link">ראו הרחבה ${esc(essayNumbers.get(key))} בסוף</span>`;
+            }
+
+            html += `
+              <div class="comment">
+                ${summaryHeader}
+                <p><span class="dibbur">${esc(c.dibbur)} — </span>${esc(c.text)}</p>
+                <div class="comment-meta">
+                  <span class="cite-plain">${esc(c.citation)}</span>
+                  ${essayRefHtml}
+                </div>
+              </div>
+            `;
+          }
+          html += '</div>';
+        }
+
+        article.innerHTML = html;
+        block.appendChild(article);
+      }
+    }
+
+    printRoot.appendChild(block);
+  }
+
+  if (includeExpanded && printedEssays.length > 0) {
+    const essaysSection = document.createElement('section');
+    essaysSection.className = 'print-essays';
+    essaysSection.innerHTML = `<h2 class="print-essays-heading">הרחבות ומאמרים</h2>`;
+
+    for (const essay of printedEssays) {
+      const art = document.createElement('article');
+      art.className = 'print-essay';
+      const meta = essay.source
+        ? `${essay.source.book} · ${essay.source.location}`
+        : essay.citation;
+      const bodyText = essay.source?.text || '';
+      art.innerHTML = `
+        <header class="print-essay-header">
+          <h3 class="print-essay-title">הרחבה ${esc(essay.num)} — ${esc(essay.title)}</h3>
+          <p class="print-essay-meta">${esc(meta)}</p>
+        </header>
+        <p class="print-essay-body">${esc(bodyText)}</p>
+      `;
+      essaysSection.appendChild(art);
+    }
+
+    printRoot.appendChild(essaysSection);
+  }
+}
+
+async function handlePrintSubmit(event) {
+  event.preventDefault();
+  if (!validatePrintForm()) return;
+
+  const scope = selectedPrintScope();
+  const includeExpanded = printExpanded.checked;
+
+  printSubmit.disabled = true;
+  printSubmit.textContent = 'מכין להדפסה…';
+  setPrintError('');
+
+  try {
+    const book = books[currentBookIdx];
+    const parsha = book.parshiot[currentParshaIdx];
+    let docTitle = '';
+    let sections = [];
+
+    if (scope === 'chapter') {
+      const tc = parsha.torahChapters[currentChapterIdx];
+      docTitle = `${book.name} · ${parsha.name} · פרק ${tc.label}`;
+      sections = [await buildSectionForTorahChapters(book, parsha, [tc], docTitle)];
+    } else if (scope === 'parsha') {
+      docTitle = `${book.name} · ${parsha.name}`;
+      sections = [await buildSectionForTorahChapters(book, parsha, parsha.torahChapters, docTitle)];
+    } else {
+      sections = await Promise.all(customRanges.map((r) => buildSectionForCustomRange(r)));
+      docTitle = sections.length === 1 ? sections[0].heading : `חומש הרח״ה — לקט טווחים (${sections.length})`;
+    }
+
+    renderPrintDocument(docTitle, sections, includeExpanded);
+
+    const opener = printOpener;
+    closePrintModal({ restoreFocus: false });
+    savedDocumentTitle = document.title;
+    document.title = `${docTitle} — חומש הרח״ה`;
+    document.body.classList.add('printing-custom');
+
+    if (document.fonts?.ready) {
+      await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 400))]);
+    }
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+    window.print();
+    if (opener?.isConnected) opener.focus({ preventScroll: true });
+  } catch (error) {
+    console.error('Could not prepare print view:', error);
+    setPrintError('לא הצלחנו לטעון את כל הטקסט להדפסה. נסו שוב.');
+    printSubmit.disabled = false;
+    printSubmit.textContent = 'הדפסה';
+  }
+}
+
+printOpen.addEventListener('click', () => openPrintModal(printOpen));
+printClose.addEventListener('click', () => closePrintModal());
+printCancel.addEventListener('click', () => closePrintModal());
+printBackdrop.addEventListener('click', () => closePrintModal());
+printForm.addEventListener('change', (event) => {
+  if (event.target.name === 'printScope') updateScopeVisibility();
+});
+addRangeBtn.addEventListener('click', () => {
+  const last = customRanges[customRanges.length - 1] || defaultRangeForCurrentView();
+  const chapters = getBookChapters(last.bookIdx);
+  const nextCh = chapters.find((c) => c.n === last.toCh + 1) || chapters.find((c) => c.n === last.toCh) || chapters[0];
+  customRanges.push({
+    bookIdx: last.bookIdx,
+    fromCh: nextCh.n,
+    fromV: nextCh.verses[0].n,
+    toCh: nextCh.n,
+    toV: nextCh.verses[nextCh.verses.length - 1].n,
+  });
+  renderCustomRanges();
+});
+printForm.addEventListener('submit', handlePrintSubmit);
+window.addEventListener('afterprint', cleanupCustomPrint);
 
 function makeSelect(className, label, options, value, onChange) {
   const select = document.createElement('select');
@@ -452,6 +1083,7 @@ async function show(bookIdx, parshaIdx, chapterIdx, verseN, updateHash = true) {
     sources = Object.assign({}, ...files.map((f) => f.sources || {}));
 
     closeDrawer({ restoreFocus: false });
+    closePrintModal({ restoreFocus: false });
     renderNav();
     renderPeshat(files, tc, verseN);
 
