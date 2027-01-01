@@ -1095,6 +1095,22 @@ select:focus-visible,
     color: #222;
   }
 
+  .print-verse-ref {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-sans);
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #000;
+    break-after: avoid;
+  }
+
+  .print-empty-note {
+    margin: 1rem 0;
+    font-family: var(--font-sans);
+    font-size: 10pt;
+    color: #222;
+  }
+
   .comments {
     border-right: 1pt solid #000;
     margin-top: 0.45rem;

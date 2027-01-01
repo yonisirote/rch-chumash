@@ -36,6 +36,7 @@ const printParshaDetail = document.getElementById('printParshaDetail');
 const customRangesPanel = document.getElementById('customRangesPanel');
 const customRangesList = document.getElementById('customRangesList');
 const addRangeBtn = document.getElementById('addRangeBtn');
+const printCommentaryOnly = document.getElementById('printCommentaryOnly');
 const printExpanded = document.getElementById('printExpanded');
 const printError = document.getElementById('printError');
 const printRoot = document.getElementById('printRoot');
@@ -596,19 +597,24 @@ async function buildSectionForCustomRange(range) {
   return { heading: formatRangeHeading(range), chapterBlocks };
 }
 
-function renderPrintDocument(docTitle, sections, includeExpanded) {
+function renderPrintDocument(docTitle, sections, { includeExpanded, commentaryOnly }) {
   printRoot.innerHTML = '';
+
+  const subtitleParts = ['חומש הרח״ה — פירושי הרב חיים הירשנזון על התורה'];
+  if (commentaryOnly) subtitleParts.push('פירוש בלבד');
+  if (includeExpanded) subtitleParts.push('כולל הרחבות ומאמרים');
 
   const header = document.createElement('header');
   header.className = 'print-doc-header';
   header.innerHTML = `
     <h1 class="print-doc-title">${esc(docTitle)}</h1>
-    <p class="print-doc-subtitle">חומש הרח״ה — פירושי הרב חיים הירשנזון על התורה${includeExpanded ? ' · כולל הרחבות ומאמרים' : ''}</p>
+    <p class="print-doc-subtitle">${esc(subtitleParts.join(' · '))}</p>
   `;
   printRoot.appendChild(header);
 
   const essayNumbers = new Map();
   const printedEssays = [];
+  let totalRenderedVerses = 0;
 
   for (const section of sections) {
     const block = document.createElement('section');
@@ -621,22 +627,35 @@ function renderPrintDocument(docTitle, sections, includeExpanded) {
       block.appendChild(h);
     }
 
+    let sectionVerses = 0;
     for (const chBlock of section.chapterBlocks) {
+      const items = commentaryOnly
+        ? chBlock.verses.filter((item) => item.verse.entries && item.verse.entries.length > 0)
+        : chBlock.verses;
+      if (items.length === 0) continue;
+
       const chHeading = document.createElement('h2');
       chHeading.className = 'torah-chapter';
       chHeading.textContent = `פרק ${chBlock.label}`;
       block.appendChild(chHeading);
 
-      for (const item of chBlock.verses) {
+      for (const item of items) {
         const { verse: v, aliyah, filePath, essayMap, sources: fileSources } = item;
         const [, vNum] = v.ref.split(':');
         const hasComments = v.entries && v.entries.length > 0;
+        sectionVerses++;
+        totalRenderedVerses++;
 
         const article = document.createElement('article');
         article.className = hasComments ? 'verse' : 'verse plain';
 
-        const aliyahMark = aliyah ? `<span class="aliyah-mark">${esc(aliyah.name)}</span>` : '';
-        let html = `<p class="verse-line"><span class="verse-num">${esc(vNum)}</span><span class="verse-text">${aliyahMark}${esc(v.hebrew)}</span></p>`;
+        let html = '';
+        if (commentaryOnly) {
+          html = `<p class="print-verse-ref">פסוק ${esc(vNum)}</p>`;
+        } else {
+          const aliyahMark = aliyah ? `<span class="aliyah-mark">${esc(aliyah.name)}</span>` : '';
+          html = `<p class="verse-line"><span class="verse-num">${esc(vNum)}</span><span class="verse-text">${aliyahMark}${esc(v.hebrew)}</span></p>`;
+        }
 
         if (hasComments) {
           html += '<div class="comments">';
@@ -681,7 +700,23 @@ function renderPrintDocument(docTitle, sections, includeExpanded) {
       }
     }
 
-    printRoot.appendChild(block);
+    if (sectionVerses === 0 && commentaryOnly) {
+      const empty = document.createElement('p');
+      empty.className = 'print-empty-note';
+      empty.textContent = 'אין פירושים בטווח זה.';
+      block.appendChild(empty);
+    }
+
+    if (sectionVerses > 0 || sections.length > 1) {
+      printRoot.appendChild(block);
+    }
+  }
+
+  if (totalRenderedVerses === 0 && sections.length === 1 && commentaryOnly) {
+    const empty = document.createElement('p');
+    empty.className = 'print-empty-note';
+    empty.textContent = 'אין פירושים בטווח שנבחר.';
+    printRoot.appendChild(empty);
   }
 
   if (includeExpanded && printedEssays.length > 0) {
@@ -715,6 +750,7 @@ async function handlePrintSubmit(event) {
   if (!validatePrintForm()) return;
 
   const scope = selectedPrintScope();
+  const commentaryOnly = printCommentaryOnly.checked;
   const includeExpanded = printExpanded.checked;
 
   printSubmit.disabled = true;
@@ -739,7 +775,7 @@ async function handlePrintSubmit(event) {
       docTitle = sections.length === 1 ? sections[0].heading : `חומש הרח״ה — לקט טווחים (${sections.length})`;
     }
 
-    renderPrintDocument(docTitle, sections, includeExpanded);
+    renderPrintDocument(docTitle, sections, { includeExpanded, commentaryOnly });
 
     const opener = printOpener;
     closePrintModal({ restoreFocus: false });
